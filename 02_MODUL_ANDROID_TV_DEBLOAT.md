@@ -152,6 +152,10 @@ adb install -r "${SESSION_DIR}/SmartTube_armeabi-v7a.apk"
 
 # 3. Kurztest auf dem TV-Bildschirm
 adb shell monkey -p org.smarttube.stable 1
+
+# 4. Originale YouTube-App sauber entfernen & im Undo-Skript hinterlegen
+adb shell pm uninstall -k --user 0 com.google.android.youtube.tv
+echo "adb shell cmd package install-existing com.google.android.youtube.tv" >> "$UNDO_SCRIPT"
 ```
 
 - **Google-Geräte-Login für eigenen Kanal:** Kund:innen können ihr eigenes YouTube-Konto in SmartTube bequem per **Geräte-Code-Anmeldung** (`youtube.com/activate` auf dem Smartphone) verknüpfen — ohne Passworteingabe auf dem TV-Stick.

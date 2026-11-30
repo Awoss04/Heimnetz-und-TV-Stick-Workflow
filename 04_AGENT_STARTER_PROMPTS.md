@@ -39,7 +39,7 @@ Bei jedem neuen Kunden-Einsatz stellt der Agent **zuerst** diese 6 kompakten Fra
 ```
 
 > **Regeln für SmartTube, Remote-Weiche & Session-Cleanup:**  
-> - **SmartTube-Regel:** Nur bei **`[Ja]`** wird das aktuelle offizielle `SmartTube`-Release (`armeabi-v7a` aus `yuliskov/SmartTube`) im isolierten Temp-Verzeichnis `/tmp/heimnetz_session_<TIMESTAMP>/` geladen und per `adb install -r` installiert; bei **`[Nein]`** wird nichts Zusätzliches installiert.  
+> - **SmartTube-Regel:** Nur bei **`[Ja]`** wird das aktuelle offizielle `SmartTube`-Release (`armeabi-v7a` aus `yuliskov/SmartTube`) im isolierten Temp-Verzeichnis `/tmp/heimnetz_session_<TIMESTAMP>/` geladen und per `adb install -r` installiert; nach erfolgreicher SmartTube-Installation wird automatisch auch die originale YouTube-App (`com.google.android.youtube.tv`) per `pm uninstall -k --user 0` entfernt und im lokalen Undo-Skript für eine eventuelle Wiederherstellung hinterlegt. Bei **`[Nein]`** wird nichts Zusätzliches installiert.  
 > - **Remote-Weiche:** Bei **`[B]`** oder **`[C]`** **nicht** lokal scannen, sondern sofort den **Kopier-Nachrichten-Block für Kund:innen** aus `05_MODUL_REMOTE_EINSATZ.md` ausgeben und am **Remote-STOPP-Gate** anhalten.  
 > - **Session-Cleanup:** Temporäre Sitzungsdaten immer unter `/tmp/heimnetz_session_<TIMESTAMP>/` anlegen, Passwörter/Einmalpasswörter **niemals** speichern und den Temp-Ordner am Ende von Phase 4 vollautomatisch löschen + verifizieren.
 
