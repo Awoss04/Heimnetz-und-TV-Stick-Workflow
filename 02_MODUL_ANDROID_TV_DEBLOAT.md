@@ -27,11 +27,16 @@ dns-sd -B _androidtvremote2._tcp local. 2>/dev/null &
 sleep 2; kill $! 2>/dev/null || true
 ```
 
-### Schritt 2 — Fallback, falls USB-Debugging noch ausgeschaltet ist
-Wird kein offener Port `5555` gefunden, **nicht nach der IP fragen**, sondern stattdessen kurz diese 3-Klick-Anleitung für die TV-Fernbedienung ausgeben:
-1. *Einstellungen → Geräteeinstellungen → Info* → **7× auf „Build“** drücken (Entwickleroptionen freischalten)
-2. *Einstellungen → Geräteeinstellungen → Entwickleroptionen* → **USB-Debugging / Netzwerk-Debugging = Ein**
-3. Sobald bestätigt: Schritt 1 (**Port-5555-Scan**) sofort erneut automatisch ausführen (alternativ Geräteliste aus der Router-Oberfläche auslesen).
+### Schritt 2 — Fallback-Kette, falls kein offener Port `5555` gefunden wird
+1. **3-Klick-Anleitung (falls USB-Debugging noch aus ist):**  
+   **Nicht nach der IP fragen**, sondern kurz diese Anleitung für die TV-Fernbedienung ausgeben:
+   - *Einstellungen → Geräteeinstellungen → Info* → **7× auf „Build“** drücken (Entwickleroptionen freischalten)
+   - *Einstellungen → Geräteeinstellungen → Entwickleroptionen* → **USB-Debugging / Netzwerk-Debugging = Ein**
+   - Sobald bestätigt: Schritt 1 (**Port-5555-Scan**) sofort erneut automatisch ausführen.
+2. **Router-Geräteliste-Fallback:**  
+   Liefern Port `5555` und mDNS nichts, die Stick-IP direkt aus der **Router-Geräteliste** (z. B. FRITZ!Box *Heimnetz → Netzwerk*) auslesen.
+3. **5-Sekunden-USB-TCP-Trick (bei `Connection refused` trotz aktivem USB-Debugging):**  
+   Weist ein Android-TV-Stick trotz aktiviertem *USB-Debugging* Port `5555` über WLAN noch ab (`Connection refused`), den Stick für **5 Sekunden** an einen freien USB-Port am PC/Mac stecken → `adb tcpip 5555` ausführen → wieder an den TV stecken (danach läuft alles kabellos per `adb connect <DEVICE_IP>:5555`).
 
 ### Schritt 3 — ADB-Verbindung & System-Diagnose (Read-Only)
 ```bash

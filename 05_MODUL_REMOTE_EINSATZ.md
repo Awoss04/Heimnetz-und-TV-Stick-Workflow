@@ -24,6 +24,8 @@ Für die sichere Fernwartung nutzen wir RustDesk — Sie müssen nichts fest ins
 
 1. **Portabler Client ohne Installation:**
    - Die Kund:innen laden die portable **RustDesk**-Datei herunter (keine dauerhafte Systeminstallation erforderlich).
+   - **Hinweis für macOS (`[C]`):** Beim ersten Start unter *Systemeinstellungen → Datenschutz & Sicherheit* kurz **Bildschirmaufnahme** und **Bedienungshilfen** für RustDesk erlauben (spart am Telefon mehrere Minuten).
+   - **Hinweis für FRITZ!Box-2FA vorab:** Kund:innen vorab informieren, dass bei Router-Änderungen (z. B. DNS/DoT) ggf. ein kurzer Druck auf die Bestätigungstaste an der FRITZ!Box nötig ist.
 2. **Einmalpasswort & aktive Zustimmung:**
    - Die Kund:innen teilen temporäre ID und Einmalpasswort mit und bestätigen die eingehende Verbindungsanfrage aktiv am Bildschirm.
    - Nach Abschluss der Arbeiten wird RustDesk beendet und das Einmalpasswort ist ungültig.
@@ -34,24 +36,15 @@ Für die sichere Fernwartung nutzen wir RustDesk — Sie müssen nichts fest ins
 ## Schritt 2 — Remote-Diagnose & Router-Zugriff aus der Ferne
 
 ### A. Netzwerk- & WLAN-Diagnose direkt vom Endgerät der Kund:innen
-- **Auf einem Mac der Kund:innen:** `./scripts/wlan_diag.sh vorher` (bzw. `nachher`) direkt ausführen.
-- **Auf einem Windows-PC der Kund:innen (PowerShell-Alternative zu `wlan_diag.sh`):**
+- **Auf einem Mac der Kund:innen (`[C]`):** `./scripts/wlan_diag.sh vorher` (bzw. `nachher`) direkt ausführen.
+- **Auf einem Windows-PC der Kund:innen (`[B]`):** Das fertige, anonymisierte Skript [`scripts/remote_diag.ps1`](scripts/remote_diag.ps1) im isolierten Temp-Ordner ausführen (misst WLAN-Interface, Gateway-Ping, DNS-Latenz und scannt das `/24`-Subnetz parallel in < 3 Sekunden auf Port `5555`):
 
 ```powershell
-# 1. WLAN-Schnittstelle, Band, Kanal & Signalstärke (ohne SSID-Speicherung)
-netsh wlan show interfaces | Select-String "Funktyp|Kanal|Signal|Empfangsrate|Übertragungsrate"
+# Vorher-Messung inkl. automatischem Port-5555-Scan
+.\scripts\remote_diag.ps1 -Phase vorher
 
-# 2. Gateway & DNS-Server auslesen
-Get-NetIPConfiguration | Select-Object InterfaceAlias, IPv4DefaultGateway, DNSServer
-
-# 3. Gateway-Latenz & Paketverlust (10 Pings)
-$gw = (Get-NetRoute -DestinationPrefix "0.0.0.0/0" | Sort-Object RouteMetric | Select-Object -First 1).NextHop
-Test-Connection -ComputerName $gw -Count 10 | Format-Table Address, ResponseTime
-
-# 4. DNS-Auflösungszeit (System vs. Cloudflare 1.1.1.1 / Quad9 9.9.9.9)
-Measure-Command { Resolve-DnsName example.com -QuickTimeout } | Select-Object TotalMilliseconds
-Measure-Command { Resolve-DnsName example.com -Server 1.1.1.1 -QuickTimeout } | Select-Object TotalMilliseconds
-Measure-Command { Resolve-DnsName example.com -Server 9.9.9.9 -QuickTimeout } | Select-Object TotalMilliseconds
+# Nach Abschluss: temporären Sitzungsordner restlos löschen & verifizieren
+.\scripts\remote_diag.ps1 -Cleanup
 ```
 
 ### B. Browser-Zugriff auf den lokalen Router (Passwort- & 2FA-Schleuse)
@@ -76,6 +69,8 @@ Falls Modus `[B]` oder `[C]` gewählt wurde, dient der Rechner der Kund:innen te
 adb connect <DEVICE_IP>:5555
 adb devices
 ```
+- **Fallback (falls Port-5555-Scan nichts findet):** Stick-IP direkt aus der **Router-Geräteliste** (z. B. FRITZ!Box *Heimnetz → Netzwerk*) auslesen.
+- **5-Sekunden-USB-TCP-Trick (bei `Connection refused`):** Stick für 5 Sekunden an einen freien USB-Port des Kunden-PCs/Macs stecken → `adb tcpip 5555` ausführen → wieder an den TV stecken (danach kabellos weiter).
 - **Pflicht-Whitelist** per Quick-Select-Balken mit den Kund:innen abstimmen.
 - Nach **Freigabe** dauerhaft debloaten (`pm uninstall -k --user 0 <paketname>`), UI-/CEC-Tuning anwenden und Vorher/Nachher-Werte für `03_KUNDEN_NACHWEIS_VORLAGE.md` erfassen.
 - Das erzeugte lokale **Undo-Skript** (`undo_debloat_<DEVICE_ALIAS>.sh` bzw. `.bat`) zunächst im Session-Ordner ablegen und den Kund:innen vor dem Cleanup geordnet übergeben (bzw. bei Bedarf lokal bei den Kund:innen sichern).
