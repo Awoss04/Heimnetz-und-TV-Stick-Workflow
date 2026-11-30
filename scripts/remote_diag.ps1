@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Anonymisierte Windows-Diagnose & paralleler ADB-Port-5555-Scan für Remote-Einsätze ([B]).
 .DESCRIPTION
