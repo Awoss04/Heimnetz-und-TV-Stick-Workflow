@@ -18,13 +18,18 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 - **Modus `[A]`:** Führt ausschließlich `01_MODUL_WLAN_ROUTER.md` + `scripts/wlan_diag.sh` + `03_KUNDEN_NACHWEIS_VORLAGE.md` aus.
 - **Modus `[B]`:** Führt ausschließlich `02_MODUL_ANDROID_TV_DEBLOAT.md` + `03_KUNDEN_NACHWEIS_VORLAGE.md` aus.
 - **Modus `[C]`:** Führt erst **Teil 1 (Heimnetz & WLAN)** sauber zu Ende (stabile Funk- und DNS-Basis) und anschließend **Teil 2 (`02_MODUL_ANDROID_TV_DEBLOAT.md`)** darauf aufbauend aus.
-- **Bei Fernwartung (100+ km ohne Anfahrt):** Ergänzend `05_MODUL_REMOTE_EINSATZ.md` (RustDesk-Brückenkopf, Windows-/macOS-Diagnose, Remote-ADB & Aufräumen) anwenden.
+- **Automatische Remote-Weiche (bei Frage 5 = `[B]` Remote Windows oder `[C]` Remote macOS):**
+  - **Kein lokaler Scan!** Weder `scripts/wlan_diag.sh` noch einen lokalen Subnetz-/ADB-Scan auf dem Rechner der Techniker:innen starten.
+  - Sofort als ersten Schritt den fertigen **Kopier-Nachrichten-Block für Kund:innen** aus `05_MODUL_REMOTE_EINSATZ.md` ausgeben (inkl. `https://rustdesk.com/`, Hinweis „ohne Installation direkt starten“ und „ID + Einmalpasswort durchgeben“) und am **Remote-STOPP-Gate** anhalten, bis die Fernwartungs-Verbindung steht.
 
 ---
 
 ## Verbindlicher 4-Phasen-Ablauf (mit Hands-Off Execution)
 
 ### Phase 1 — Analyse & Diagnose (Read-Only)
+0. **Isoliertes Session-Verzeichnis anlegen (außerhalb des Repos):**
+   - Zu Beginn jeder Sitzung automatisch `/tmp/heimnetz_session_<TIMESTAMP>/` für temporäre Sitzungsdaten (Messlogs, Zwischenergebnisse, temporäre ADB-Tools oder Undo-Skripte) anlegen (`mkdir -p`).
+   - **Passwort-Schutz:** Passwörter & Einmalpasswörter (z. B. RustDesk-Einmalpasswort, Router-Passwort) werden **niemals** in Dateien gespeichert, sondern nur flüchtig im laufenden Kontext genutzt bzw. per Passwort-Schleuse eingegeben.
 1. **Automatisierte Basis-Messung (macOS):**
    - Skript `./scripts/wlan_diag.sh` im Modus `vorher` ausführen (misst Link-Status, Nachbar-Kanalbelegung, Gateway-Ping, DNS-Latenz via `dig`, Durchsatz & Responsiveness/RPM via `networkQuality -s` sowie Ping unter Last).
    - Alle Ausgaben werden automatisch anonymisiert (keine SSIDs, BSSIDs/MACs oder öffentlichen IPs im Klartext).
@@ -59,6 +64,10 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 3. **DSGVO- & Session-Hygiene (`02_PRIVACY_UND_UEBERGABE.md`):**
    - Im Router ausloggen, Browser-Session schließen.
    - Prüfen, dass im gesamten Workflow-Ordner **keine** echten MAC-Adressen, SSIDs, öffentlichen IPs, Seriennummern, Passwörter oder personenbezogenen Kundendaten verblieben sind.
+4. **Automatisches Session-Cleanup & Verifikation (ohne manuelles Nacharbeiten):**
+   - Temporäres Sitzungsverzeichnis `/tmp/heimnetz_session_<TIMESTAMP>/` vollautomatisch löschen (`rm -rf "/tmp/heimnetz_session_<TIMESTAMP>"`).
+   - Per Prüfung verifizieren, dass der Ordner nicht mehr existiert (`test ! -d "/tmp/heimnetz_session_<TIMESTAMP>"`) und `git status` im Repo sauber ist.
+   - Die rückstandslose Löschung explizit im Abschlussbericht bestätigen.
 
 ---
 

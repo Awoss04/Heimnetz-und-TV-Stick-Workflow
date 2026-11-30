@@ -33,6 +33,10 @@ Bei jedem neuen Kunden-Einsatz stellt der Agent **zuerst** diese 4 kompakten Fra
 [A] Vor Ort (macOS Techniker-Mac)  |  [B] Remote-Fernwartung über Windows-PC der Kund:innen  |  [C] Remote-Fernwartung über Mac der Kund:innen
 ```
 
+> **Automatische Remote-Weiche & Session-Cleanup:**  
+> - Bei **`[B]`** oder **`[C]`** **nicht** lokal scannen, sondern sofort den **Kopier-Nachrichten-Block für Kund:innen** aus `05_MODUL_REMOTE_EINSATZ.md` ausgeben und am **Remote-STOPP-Gate** anhalten.  
+> - Temporäre Sitzungsdaten immer unter `/tmp/heimnetz_session_<TIMESTAMP>/` anlegen, Passwörter/Einmalpasswörter **niemals** speichern und den Temp-Ordner am Ende von Phase 4 vollautomatisch löschen + verifizieren.
+
 ---
 
 ## 2. Kopierfertige Starter-Prompts (Copy & Paste)
