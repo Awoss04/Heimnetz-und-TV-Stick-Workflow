@@ -14,8 +14,9 @@ Wiederverwendbarer, DSGVO-konformer Standard-Workflow zur strukturierten Diagnos
 | [`03_KUNDEN_NACHWEIS_VORLAGE.md`](03_KUNDEN_NACHWEIS_VORLAGE.md) | **Nachweisvorlage für Kund:innen („Schwarz auf Weiß“)** mit Vorher/Nachher-Tabellen für WLAN & TV-Stick inkl. verständlicher Erklärung |
 | [`03_KUNDEN_NACHWEIS_VORLAGE.html`](03_KUNDEN_NACHWEIS_VORLAGE.html) | **Druckfertige Standalone-HTML-Vorlage** (ohne externe CDNs/Fonts) für direkten PDF-Export im Browser |
 | [`04_AGENT_STARTER_PROMPTS.md`](04_AGENT_STARTER_PROMPTS.md) | **Einstiegspunkt für Kundenaufträge:** Kopierfertige Starter-Prompts (`[A]`, `[B]`, `[C]`) und 6-teilige Pflicht-Eingangsabfrage in Balkenansicht |
-| [`05_MODUL_REMOTE_EINSATZ.md`](05_MODUL_REMOTE_EINSATZ.md) | **Remote-Einsatz (100+ km ohne Anfahrt):** DSGVO-Fernwartung via RustDesk, Windows-PowerShell-Diagnose, Remote-ADB & restloses Aufräumen |
+| [`05_MODUL_REMOTE_EINSATZ.md`](05_MODUL_REMOTE_EINSATZ.md) | **Remote-Einsatz & Fernwartung:** DSGVO-Fernwartung via RustDesk, Windows-PowerShell-Diagnose, Remote-ADB & restloses Aufräumen |
 | [`06_PRIVACY_UND_UEBERGABE.md`](06_PRIVACY_UND_UEBERGABE.md) | **DSGVO- & Privacy-Abschluss:** Verbindliche Checkliste vor Übergabe & Verweis auf die Vorher/Nachher-Nachweise |
+| [`07_BENUTZERHANDBUCH.md`](07_BENUTZERHANDBUCH.md) | **Benutzerhandbuch (Alltagseinstieg):** 60-Sekunden-Setup, kopierfertige Prompts (Vor Ort, Remote, TV-Stick & SmartTube) sowie Notfall-/Undo-Hilfe |
 | [`scripts/wlan_diag.sh`](scripts/wlan_diag.sh) | **Anonymisiertes macOS-Diagnoseskript** (`networkQuality -s`, Link-/Umgebungsscan, Gateway-Ping, DNS-Latenz via `dig`, Last-Test ohne Ausgabe von SSIDs/MACs) |
 | [`scripts/remote_diag.ps1`](scripts/remote_diag.ps1) | **Anonymisiertes Windows-Diagnoseskript** (`netsh`-Link & Kanalscan, Gateway-Ping, DNS-Latenz, paralleler Port-5555-Scan in &lt; 3 s &amp; `-Cleanup`) |
 

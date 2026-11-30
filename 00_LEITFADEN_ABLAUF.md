@@ -84,7 +84,7 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 | `03_KUNDEN_NACHWEIS_VORLAGE.md` | Kundenfertige Vorher/Nachher-Auswertung mit Verständnishilfe (Markdown) |
 | `03_KUNDEN_NACHWEIS_VORLAGE.html` | Druckfertige Standalone-HTML-Vorlage für direkten PDF-Export |
 | `04_AGENT_STARTER_PROMPTS.md` | Kopierfertige Starter-Prompts & Pflicht-Eingangsabfrage für jeden Kundenauftrag |
-| `05_MODUL_REMOTE_EINSATZ.md` | Remote-Einsatz & Fernwartung über 100+ km (RustDesk, Windows-PowerShell, Remote-ADB) |
+| `05_MODUL_REMOTE_EINSATZ.md` | Remote-Einsatz & Fernwartung (RustDesk, Windows-PowerShell, Remote-ADB) |
 | `06_PRIVACY_UND_UEBERGABE.md` | Verbindlicher DSGVO- & Privacy-Check vor Abschluss |
 | `scripts/wlan_diag.sh` | Ausführbares, anonymisiertes macOS-Diagnoseskript (Vorher/Nachher) |
 | `scripts/remote_diag.ps1` | Ausführbares, anonymisiertes Windows-Diagnoseskript (Vorher/Nachher & `-Cleanup`) |

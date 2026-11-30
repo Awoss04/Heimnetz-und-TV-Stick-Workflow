@@ -1,4 +1,4 @@
-# 05 — Modul: Remote-Einsatz & Fernwartung (100+ km ohne Anfahrt)
+# 05 — Modul: Remote-Einsatz & Fernwartung
 
 > **Service-Kontext:** IT-Service (`walzvisionary.de`) — vollständige Heimnetz-, Router- und TV-Stick-Optimierung über große Distanz nach dem **Brückenkopf-Prinzip** über einen vorhandenen Windows-PC oder Mac im Heimnetz der Kund:innen.  
 > **Prinzip:** 4-Phasen-Modell, Hands-Off-Ausführung, aktive Zustimmung der Kund:innen und rückstandsfreies Aufräumen nach Abschluss.
