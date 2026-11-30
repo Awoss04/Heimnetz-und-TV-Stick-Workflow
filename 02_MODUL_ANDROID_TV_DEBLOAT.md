@@ -5,12 +5,37 @@
 
 ---
 
-## Phase 1 — ADB-Diagnose (Read-Only)
+## Phase 1 — ADB-Auto-Discovery & Diagnose (Read-Only)
 
+> **Keine IP-Frage an Kund:innen!** Solange der Techniker-Rechner im selben WLAN hängt, ermittelt der Agent das Subnetz und die Stick-IP **immer vollautomatisch selbst**.
 > **Einmalige Hardware-Ausnahme (Hands-Off):** Falls am TV-Bildschirm beim ersten `adb connect` das Fenster *„USB-Debugging zulassen?“* erscheint, den Anwender kurz um einmalige Bestätigung per TV-Fernbedienung (*„Immer von diesem Computer zulassen“ → OK*) bitten.
 
+### Schritt 1 — Automatischer Subnetz- & Port-5555-Scan
 ```bash
-# 1. Verbindung zum Streaming-Stick aufbauen
+# 1. Lokales Subnetz automatisch über Standard-Gateway ermitteln (keine harte IP hinterlegen)
+GW_IP=$(route -n get default 2>/dev/null | awk '/gateway:/{print $2}')
+SUBNET_PREFIX=$(echo "$GW_IP" | awk -F. '{print $1"."$2"."$3}')
+
+# 2. Subnetz parallel nach offenem ADB-Port 5555 scannen
+for i in $(seq 1 254); do
+  (nc -z -G 1 "${SUBNET_PREFIX}.${i}" 5555 2>/dev/null && echo "ADB_FOUND:${SUBNET_PREFIX}.${i}") &
+done
+wait
+
+# 3. Ergänzend mDNS / ARP nach Android-TV-, Xiaomi-, FireTV- oder Chromecast-Geräten prüfen
+dns-sd -B _androidtvremote2._tcp local. 2>/dev/null &
+sleep 2; kill $! 2>/dev/null || true
+```
+
+### Schritt 2 — Fallback, falls USB-Debugging noch ausgeschaltet ist
+Wird kein offener Port `5555` gefunden, **nicht nach der IP fragen**, sondern stattdessen kurz diese 3-Klick-Anleitung für die TV-Fernbedienung ausgeben:
+1. *Einstellungen → Geräteeinstellungen → Info* → **7× auf „Build“** drücken (Entwickleroptionen freischalten)
+2. *Einstellungen → Geräteeinstellungen → Entwickleroptionen* → **USB-Debugging / Netzwerk-Debugging = Ein**
+3. Sobald bestätigt: Schritt 1 (**Port-5555-Scan**) sofort erneut automatisch ausführen (alternativ Geräteliste aus der Router-Oberfläche auslesen).
+
+### Schritt 3 — ADB-Verbindung & System-Diagnose (Read-Only)
+```bash
+# 1. Verbindung zum gefundenen Streaming-Stick aufbauen
 adb connect <DEVICE_IP>:5555
 adb devices
 
