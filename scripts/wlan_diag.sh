@@ -10,6 +10,22 @@ set -u
 
 PHASE="${1:-vorher}"
 TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S')"
+PING_LOG=""
+PING_PID=""
+
+cleanup_tmp() {
+  if [ -n "${PING_PID:-}" ]; then
+    kill "$PING_PID" >/dev/null 2>&1 || true
+    wait "$PING_PID" 2>/dev/null || true
+    PING_PID=""
+  fi
+  if [ -n "${PING_LOG:-}" ] && [ -f "$PING_LOG" ]; then
+    rm -f "$PING_LOG"
+    PING_LOG=""
+  fi
+}
+
+trap cleanup_tmp EXIT INT TERM
 
 redact_output() {
   sed -E \
@@ -115,21 +131,20 @@ check_throughput_and_load() {
   gw="$(route -n get default 2>/dev/null | awk '/gateway:/{print $2; exit}')"
 
   if command -v networkQuality >/dev/null 2>&1; then
-    local ping_pid=""
-    local ping_log
-    ping_log="$(mktemp /tmp/wlan_diag_load.XXXXXX)"
+    PING_LOG="$(mktemp /tmp/wlan_diag_load.XXXXXX)"
 
     if [ -n "${gw:-}" ]; then
-      ping -i 0.5 "$gw" > "$ping_log" 2>/dev/null &
-      ping_pid=$!
+      ping -i 0.5 "$gw" > "$PING_LOG" 2>/dev/null &
+      PING_PID=$!
     fi
 
     echo "Starte Apple networkQuality -s (Downlink/Uplink + RPM unter Last)..."
     networkQuality -s 2>/dev/null || echo "networkQuality konnte nicht ausgeführt werden."
 
-    if [ -n "$ping_pid" ]; then
-      kill "$ping_pid" >/dev/null 2>&1 || true
-      wait "$ping_pid" 2>/dev/null || true
+    if [ -n "$PING_PID" ]; then
+      kill "$PING_PID" >/dev/null 2>&1 || true
+      wait "$PING_PID" 2>/dev/null || true
+      PING_PID=""
       echo ""
       echo "Gateway-Latenz während Last-Test:"
       awk -F'time=' '/time=/{
@@ -140,9 +155,9 @@ check_throughput_and_load() {
       } END {
         if (count>0) printf "  - Samples: %d | Min: %.2f ms | Avg: %.2f ms | Max: %.2f ms\n", count, min, sum/count, max;
         else print "  - Keine Last-Ping-Samples erfasst.";
-      }' "$ping_log"
+      }' "$PING_LOG"
     fi
-    rm -f "$ping_log"
+    cleanup_tmp
   else
     echo "networkQuality ist auf dieser macOS-Version nicht verfügbar."
   fi

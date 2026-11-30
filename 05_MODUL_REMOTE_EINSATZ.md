@@ -60,7 +60,7 @@ Für die sichere Fernwartung nutzen wir RustDesk — Sie müssen nichts fest ins
 Falls Modus `[B]` oder `[C]` gewählt wurde, dient der Rechner der Kund:innen temporär als ADB-Brückenkopf im lokalen WLAN:
 
 ### 1. Temporäre Google `platform-tools` im isolierten Session-Ordner bereitstellen
-- **Windows:** Offizielle `platform-tools` (nur `adb.exe` + DLLs) temporär in `C:\Temp\heimnetz_session_<TIMESTAMP>\adb` entpacken.
+- **Windows:** Offizielle `platform-tools` (nur `adb.exe` + DLLs) temporär in `$env:TEMP\heimnetz_session_<TIMESTAMP>\adb` entpacken.
 - **macOS:** Offizielle `platform-tools` temporär in `/tmp/heimnetz_session_<TIMESTAMP>/adb` entpacken.
 
 ### 2. Verbindung & Optimierung gemäß `02_MODUL_ANDROID_TV_DEBLOAT.md`
@@ -83,5 +83,5 @@ adb disconnect
 adb kill-server
 ```
 - **macOS (Techniker- & Kunden-Mac):** `rm -rf "/tmp/heimnetz_session_<TIMESTAMP>"` und Verifikation `test ! -d "/tmp/heimnetz_session_<TIMESTAMP>"`
-- **Windows (PowerShell):** `Remove-Item -Path "C:\Temp\heimnetz_session_<TIMESTAMP>" -Recurse -Force` und Verifikation `Test-Path "C:\Temp\heimnetz_session_<TIMESTAMP>"` (`False`)
+- **Windows (PowerShell):** `.\scripts\remote_diag.ps1 -Cleanup` (bzw. `Remove-Item -Path "$env:TEMP\heimnetz_session_<TIMESTAMP>" -Recurse -Force` + Verifikation `Test-Path "$env:TEMP\heimnetz_session_<TIMESTAMP>"` = `False`)
 - Danach RustDesk-Session sauber beenden und rückstandsloses Löschen im Abschlussbericht bestätigen.

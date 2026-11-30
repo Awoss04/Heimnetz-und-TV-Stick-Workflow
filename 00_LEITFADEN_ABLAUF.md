@@ -63,8 +63,8 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
    - Identischen Lauf `./scripts/wlan_diag.sh` im Modus `nachher` ausführen.
    - Router-Status im Browser gegenprüfen (gewählte Kanäle aktiv, DoT-Status grün/verbunden, Priorisierung sauber).
 2. **Kunden-Nachweis erstellen:**
-   - Messwerte in `03_KUNDEN_NACHWEIS_VORLAGE.md` übertragen („Schwarz auf Weiß“ inkl. Verständnishilfe).
-3. **DSGVO- & Session-Hygiene (`02_PRIVACY_UND_UEBERGABE.md`):**
+   - Messwerte in `03_KUNDEN_NACHWEIS_VORLAGE.md` (bzw. druckfertig in `03_KUNDEN_NACHWEIS_VORLAGE.html`) übertragen („Schwarz auf Weiß“ inkl. Verständnishilfe).
+3. **DSGVO- & Session-Hygiene (`06_PRIVACY_UND_UEBERGABE.md`):**
    - Im Router ausloggen, Browser-Session schließen.
    - Prüfen, dass im gesamten Workflow-Ordner **keine** echten MAC-Adressen, SSIDs, öffentlichen IPs, Seriennummern, Passwörter oder personenbezogenen Kundendaten verblieben sind.
 4. **Automatisches Session-Cleanup & Verifikation (ohne manuelles Nacharbeiten):**
@@ -81,8 +81,10 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 | `00_LEITFADEN_ABLAUF.md` | Master-Workflow, Auswahlbalken `[A/B/C]`, 4-Phasen- & Hands-Off-Regeln |
 | `01_MODUL_WLAN_ROUTER.md` | Technische Router-Checkliste (2,4 GHz, 5 GHz non-DFS, DoT, Priorisierung, Sync-Pegel) |
 | `02_MODUL_ANDROID_TV_DEBLOAT.md` | Android-TV-/Mi-Stick-Modul (ADB-Diagnose, Pflicht-Whitelist, Debloating, Undo-Skript, UI/CEC) |
-| `scripts/wlan_diag.sh` | Ausführbares, anonymisiertes macOS-Diagnoseskript (Vorher/Nachher) |
-| `02_PRIVACY_UND_UEBERGABE.md` | Verbindlicher DSGVO- & Privacy-Check vor Abschluss |
-| `03_KUNDEN_NACHWEIS_VORLAGE.md` | Kundenfertige Vorher/Nachher-Auswertung mit Verständnishilfe |
+| `03_KUNDEN_NACHWEIS_VORLAGE.md` | Kundenfertige Vorher/Nachher-Auswertung mit Verständnishilfe (Markdown) |
+| `03_KUNDEN_NACHWEIS_VORLAGE.html` | Druckfertige Standalone-HTML-Vorlage für direkten PDF-Export |
 | `04_AGENT_STARTER_PROMPTS.md` | Kopierfertige Starter-Prompts & Pflicht-Eingangsabfrage für jeden Kundenauftrag |
 | `05_MODUL_REMOTE_EINSATZ.md` | Remote-Einsatz & Fernwartung über 100+ km (RustDesk, Windows-PowerShell, Remote-ADB) |
+| `06_PRIVACY_UND_UEBERGABE.md` | Verbindlicher DSGVO- & Privacy-Check vor Abschluss |
+| `scripts/wlan_diag.sh` | Ausführbares, anonymisiertes macOS-Diagnoseskript (Vorher/Nachher) |
+| `scripts/remote_diag.ps1` | Ausführbares, anonymisiertes Windows-Diagnoseskript (Vorher/Nachher & `-Cleanup`) |

@@ -48,7 +48,7 @@ Write-Log " Remote-Diagnose (Windows) | Phase: $Phase | Zeit: $(Get-Date -Format
 Write-Log " SessionDir: $SessionDir"
 Write-Log "========================================================================"
 
-Write-Log "`n[1/4] WLAN-Schnittstelle (ohne SSID/MAC)"
+Write-Log "`n[1/5] WLAN-Schnittstelle (ohne SSID/MAC)"
 $wlanInfo = netsh wlan show interfaces | Select-String "Funktyp|Kanal|Signal|Empfangsrate|Übertragungsrate|Radio type|Channel|Signal|Receive rate|Transmit rate"
 if ($wlanInfo) {
     $wlanInfo | ForEach-Object { Write-Log ("  " + $_.Line.Trim()) }
@@ -56,20 +56,57 @@ if ($wlanInfo) {
     Write-Log "  Kein aktives WLAN-Interface (LAN/Ethernet aktiv)."
 }
 
-Write-Log "`n[2/4] Gateway & DNS-Server"
+Write-Log "`n[2/5] Nachbar-WLAN-Kanalscan (anonymisiert, ohne SSID/BSSID)"
+$netScan = netsh wlan show networks mode=bssid 2>$null
+if ($netScan) {
+    $channels = @()
+    $curSignal = ""
+    foreach ($line in $netScan) {
+        if ($line -match '^\s*Signal\s*:\s*(.+)$') {
+            $curSignal = $Matches[1].Trim()
+        } elseif ($line -match '^\s*(?:Kanal|Channel)\s*:\s*(\d+)') {
+            $ch = $Matches[1].Trim()
+            if ($curSignal) {
+                $channels += "Kanal $ch (Signal $curSignal)"
+            } else {
+                $channels += "Kanal $ch"
+            }
+            $curSignal = ""
+        }
+    }
+    if ($channels.Count -gt 0) {
+        $channels | Group-Object | Sort-Object Count -Descending | Select-Object -First 15 | ForEach-Object {
+            Write-Log ("  - {0}x | {1}" -f $_.Count, $_.Name)
+        }
+    } else {
+        Write-Log "  Keine Nachbar-Kanäle über netsh erfasst."
+    }
+} else {
+    Write-Log "  WLAN-Umgebungsscan nicht verfügbar."
+}
+
+Write-Log "`n[3/5] Gateway & DNS-Server"
 $defaultRoute = Get-NetRoute -DestinationPrefix "0.0.0.0/0" | Sort-Object RouteMetric | Select-Object -First 1
 $gw = $defaultRoute.NextHop
 $dnsServers = (Get-DnsClientServerAddress -InterfaceIndex $defaultRoute.InterfaceIndex -AddressFamily IPv4).ServerAddresses
 Write-Log "  Gateway : $gw"
 Write-Log ("  DNS     : " + ($dnsServers -join ", "))
 
-Write-Log "`n[3/4] Gateway-Ping (10 Pings) & DNS-Aufloesung"
+Write-Log "`n[4/5] Gateway-Ping (10 Pings) & DNS-Aufloesung"
 if ($gw) {
     $pings = Test-Connection -ComputerName $gw -Count 10
     if ($pings) {
-        $times = $pings | ForEach-Object { $_.ResponseTime }
-        $stats = $times | Measure-Object -Minimum -Average -Maximum
-        Write-Log ("  Gateway-Ping: Min={0} ms | Avg={1:N1} ms | Max={2} ms | Loss={3}%" -f $stats.Minimum, $stats.Average, $stats.Maximum, ((10 - $pings.Count) * 10))
+        $times = $pings | ForEach-Object {
+            if ($null -ne $_.ResponseTime) { $_.ResponseTime }
+            elseif ($null -ne $_.Latency) { $_.Latency }
+        } | Where-Object { $null -ne $_ }
+        if ($times) {
+            $stats = $times | Measure-Object -Minimum -Average -Maximum
+            $loss = [math]::Max(0, (10 - $times.Count) * 10)
+            Write-Log ("  Gateway-Ping: Min={0} ms | Avg={1:N1} ms | Max={2} ms | Loss={3}%" -f $stats.Minimum, $stats.Average, $stats.Maximum, $loss)
+        } else {
+            Write-Log "  Gateway-Ping: Keine Latenzwerte ermittelbar."
+        }
     }
 }
 foreach ($label in @("System-DNS", "1.1.1.1", "9.9.9.9")) {
@@ -87,7 +124,7 @@ foreach ($label in @("System-DNS", "1.1.1.1", "9.9.9.9")) {
     }
 }
 
-Write-Log "`n[4/4] Paralleler ADB-Port-5555-Scan (/24-Subnetz)"
+Write-Log "`n[5/5] Paralleler ADB-Port-5555-Scan (/24-Subnetz)"
 if ($gw -and ($gw -match '^(\d+\.\d+\.\d+)\.\d+$')) {
     $prefix = $Matches[1]
     $timeoutMs = 500

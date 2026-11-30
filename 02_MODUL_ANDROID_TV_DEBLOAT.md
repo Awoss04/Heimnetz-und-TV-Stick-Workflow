@@ -92,9 +92,10 @@ Nach Vorlage der konkreten Paketliste (inkl. Vorher-Werten) das 1-Wort-OK einhol
 
 ## Phase 3 — Dauerhaftes Debloating, Undo-Skript & Tuning (Hands-Off)
 
-### 1. Lokales Undo-Skript vorab anlegen (ohne Kundendaten)
+### 1. Lokales Undo-Skript vorab anlegen (ohne Kundendaten, per `.gitignore` geschützt)
 > **Warum `pm uninstall -k --user 0` statt `pm disable-user`?**  
-> Auf vielen Android-9-TV-Sticks (z. B. Mi TV Stick) werden per `pm disable-user` deaktivierte Hersteller-Apps beim nächsten Neustart automatisch wieder reaktiviert. `pm uninstall -k --user 0 <paketname>` entfernt das Paket sauber für den aktiven Nutzer (`user 0`) und bleibt reboot-fest — lässt sich aber jederzeit per `cmd package install-existing` wiederherstellen.
+> Auf vielen Android-9-TV-Sticks (z. B. Mi TV Stick) werden per `pm disable-user` deaktivierte Hersteller-Apps beim nächsten Neustart automatisch wieder reaktiviert. `pm uninstall -k --user 0 <paketname>` entfernt das Paket sauber für den aktiven Nutzer (`user 0`) und bleibt reboot-fest — lässt sich aber jederzeit per `cmd package install-existing` wiederherstellen.  
+> **Speicherort-Regel:** Das Undo-Skript wird lokal für Kund:innen unter `./scripts/undo_debloat_<DEVICE_ALIAS>.sh` (bzw. im Remote-Einsatz zunächst im Session-Ordner und vor dem Cleanup lokal an Kund:innen übergeben) gesichert und durch `.gitignore` automatisch vom Git-Tracking ausgeschlossen.
 
 ```bash
 # Lokales Undo-Skript initialisieren (keine IPs/MACs/Namen speichern)
@@ -144,16 +145,23 @@ Wurde in der Eingangsabfrage **`[Ja] SmartTube mitinstallieren`** gewählt (bei 
 SESSION_DIR="/tmp/heimnetz_session_$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$SESSION_DIR"
 
-# 2. Offizielles SmartTube-Release (armeabi-v7a) aus yuliskov/SmartTube laden & installieren
-APK_URL=$(curl -sL "https://api.github.com/repos/yuliskov/SmartTube/releases/latest" \
-  | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('armeabi-v7a.apk')))")
-curl -fSL -o "${SESSION_DIR}/SmartTube_armeabi-v7a.apk" "$APK_URL"
-adb install -r "${SESSION_DIR}/SmartTube_armeabi-v7a.apk"
+# 2. CPU-Architektur des Sticks automatisch erkennen (armeabi-v7a vs. arm64-v8a)
+DEVICE_ABI=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
+case "$DEVICE_ABI" in
+  arm64-v8a) TARGET_ABI="arm64-v8a" ;;
+  *)         TARGET_ABI="armeabi-v7a" ;;
+esac
 
-# 3. Kurztest auf dem TV-Bildschirm
+# 3. Offizielles SmartTube-Release passend zur Stick-Architektur aus yuliskov/SmartTube laden & installieren
+APK_URL=$(curl -sL "https://api.github.com/repos/yuliskov/SmartTube/releases/latest" \
+  | python3 -c "import sys,json; abi='${TARGET_ABI}'; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith(f'{abi}.apk')))")
+curl -fSL -o "${SESSION_DIR}/SmartTube_${TARGET_ABI}.apk" "$APK_URL"
+adb install -r "${SESSION_DIR}/SmartTube_${TARGET_ABI}.apk"
+
+# 4. Kurztest auf dem TV-Bildschirm
 adb shell monkey -p org.smarttube.stable 1
 
-# 4. Originale YouTube-App sauber entfernen & im Undo-Skript hinterlegen
+# 5. Originale YouTube-App sauber entfernen & im Undo-Skript hinterlegen
 adb shell pm uninstall -k --user 0 com.google.android.youtube.tv
 echo "adb shell cmd package install-existing com.google.android.youtube.tv" >> "$UNDO_SCRIPT"
 ```
@@ -187,4 +195,4 @@ adb shell settings get global window_animation_scale
 adb shell settings get global hdmi_control_enabled
 ```
 
-Ergebnisse in `03_KUNDEN_NACHWEIS_VORLAGE.md` eintragen (inkl. Hinweis auf das lokale Undo-Skript) und abschließend den Privacy-Check (`02_PRIVACY_UND_UEBERGABE.md`) durchführen.
+Ergebnisse in `03_KUNDEN_NACHWEIS_VORLAGE.md` (bzw. `03_KUNDEN_NACHWEIS_VORLAGE.html`) eintragen (inkl. Hinweis auf das lokale Undo-Skript) und abschließend den Privacy-Check (`06_PRIVACY_UND_UEBERGABE.md`) durchführen.

@@ -15,10 +15,15 @@
 *Messreport*
 *report*
 *Report*
+*nachweis*.html
+*Nachweis*.html
 !03_KUNDEN_NACHWEIS_VORLAGE.md
+!03_KUNDEN_NACHWEIS_VORLAGE.html
 
 # Lokale ADB-Undo-Skripte & Logs
 undo_debloat_*.sh
+undo_debloat_*.bat
 scripts/undo_debloat_*.sh
+scripts/undo_debloat_*.bat
 *.log
 *.tmp
