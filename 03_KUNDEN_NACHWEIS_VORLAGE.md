@@ -1,6 +1,6 @@
-# 03 — Kunden-Nachweis: Heimnetz- & WLAN-Optimierung (Vorher / Nachher)
+# 03 — Nachweis für Kund:innen: Heimnetz- & WLAN-Optimierung (Vorher / Nachher)
 
-> **DSGVO-Hinweis:** Keine echten Kundennamen, Adressen, Passwörter, MAC-Adressen, SSIDs oder öffentlichen IP-Adressen in diese Vorlage eintragen.
+> **DSGVO-Hinweis:** Keine echten Namen der Kund:innen, Adressen, Passwörter, MAC-Adressen, SSIDs oder öffentlichen IP-Adressen in diese Vorlage eintragen.
 
 **Datum:** `YYYY-MM-DD`  
 **Router-Modell:** `<ROUTER_MODELL>` (z. B. FRITZ!Box 6660 / 7590)  

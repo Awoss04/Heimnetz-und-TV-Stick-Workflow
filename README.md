@@ -11,8 +11,9 @@ Wiederverwendbarer, DSGVO-konformer Standard-Workflow zur strukturierten Diagnos
 | [`00_LEITFADEN_ABLAUF.md`](00_LEITFADEN_ABLAUF.md) | **Master-Workflow** mit Auswahlbalken (`[A] WLAN`, `[B] TV-Stick`, `[C] Komplettpaket`), 4-Phasen-Modell, Hands-Off-Passwort-Schleuse und STOPP-Gates |
 | [`01_MODUL_WLAN_ROUTER.md`](01_MODUL_WLAN_ROUTER.md) | **Router- & WLAN-Modul** (2,4 GHz Kanal 1/6/11 + 20-MHz-Koexistenz, 5 GHz non-DFS 36–48 mit 80 MHz, DoT mit Zertifikatsprüfung, Priorisierung, Bufferbloat & Sync-Pegel) |
 | [`02_MODUL_ANDROID_TV_DEBLOAT.md`](02_MODUL_ANDROID_TV_DEBLOAT.md) | **Android-TV-/Mi-Stick-Modul** (ADB-Diagnose, Pflicht-Whitelist, reboot-festes Debloating via `pm uninstall -k --user 0`, lokales Undo-Skript, UI-/CEC-Tuning, USB-Debugging-Absicherung) |
-| [`03_KUNDEN_NACHWEIS_VORLAGE.md`](03_KUNDEN_NACHWEIS_VORLAGE.md) | **Kunden-Nachweisvorlage („Schwarz auf Weiß“)** mit Vorher/Nachher-Tabellen für WLAN & TV-Stick inkl. laienverständlicher Erklärung |
-| [`04_AGENT_STARTER_PROMPTS.md`](04_AGENT_STARTER_PROMPTS.md) | **Einstiegspunkt für Kundenaufträge:** Kopierfertige Starter-Prompts (`[A]`, `[B]`, `[C]`) und 4-teilige Pflicht-Eingangsabfrage in Balkenansicht |
+| [`03_KUNDEN_NACHWEIS_VORLAGE.md`](03_KUNDEN_NACHWEIS_VORLAGE.md) | **Nachweisvorlage für Kund:innen („Schwarz auf Weiß“)** mit Vorher/Nachher-Tabellen für WLAN & TV-Stick inkl. verständlicher Erklärung |
+| [`04_AGENT_STARTER_PROMPTS.md`](04_AGENT_STARTER_PROMPTS.md) | **Einstiegspunkt für Kundenaufträge:** Kopierfertige Starter-Prompts (`[A]`, `[B]`, `[C]`) und 5-teilige Pflicht-Eingangsabfrage in Balkenansicht |
+| [`05_MODUL_REMOTE_EINSATZ.md`](05_MODUL_REMOTE_EINSATZ.md) | **Remote-Einsatz (100+ km ohne Anfahrt):** DSGVO-Fernwartung via RustDesk, Windows-PowerShell-Diagnose, Remote-ADB & restloses Aufräumen |
 | [`scripts/wlan_diag.sh`](scripts/wlan_diag.sh) | **Anonymisiertes macOS-Diagnoseskript** (`networkQuality -s`, Link-/Umgebungsscan, Gateway-Ping, DNS-Latenz via `dig`, Last-Test ohne Ausgabe von SSIDs/MACs) |
 | [`02_PRIVACY_UND_UEBERGABE.md`](02_PRIVACY_UND_UEBERGABE.md) | Verbindliche DSGVO- & Privacy-Checkliste vor Abschluss |
 

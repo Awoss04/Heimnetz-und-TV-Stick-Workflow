@@ -9,7 +9,7 @@
 
 Für den sofortigen Start eines Kundenauftrags siehe **[`04_AGENT_STARTER_PROMPTS.md`](04_AGENT_STARTER_PROMPTS.md)** (inkl. kopierfertiger Starter-Prompts und der 4 Pflicht-Eingangsfragen).
 
-Zu Beginn eines Kundenauftrags wählt der Anwender exakt einen Modus:
+Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Techniker:in exakt einen Modus:
 
 ```text
 [A] Nur Heimnetz & WLAN  |  [B] Nur Android TV / Streaming-Stick  |  [C] Komplettpaket (WLAN + TV-Stick)
@@ -18,6 +18,7 @@ Zu Beginn eines Kundenauftrags wählt der Anwender exakt einen Modus:
 - **Modus `[A]`:** Führt ausschließlich `01_MODUL_WLAN_ROUTER.md` + `scripts/wlan_diag.sh` + `03_KUNDEN_NACHWEIS_VORLAGE.md` aus.
 - **Modus `[B]`:** Führt ausschließlich `02_MODUL_ANDROID_TV_DEBLOAT.md` + `03_KUNDEN_NACHWEIS_VORLAGE.md` aus.
 - **Modus `[C]`:** Führt erst **Teil 1 (Heimnetz & WLAN)** sauber zu Ende (stabile Funk- und DNS-Basis) und anschließend **Teil 2 (`02_MODUL_ANDROID_TV_DEBLOAT.md`)** darauf aufbauend aus.
+- **Bei Fernwartung (100+ km ohne Anfahrt):** Ergänzend `05_MODUL_REMOTE_EINSATZ.md` (RustDesk-Brückenkopf, Windows-/macOS-Diagnose, Remote-ADB & Aufräumen) anwenden.
 
 ---
 
@@ -46,7 +47,7 @@ Zu Beginn eines Kundenauftrags wählt der Anwender exakt einen Modus:
 ```
 
 ### Phase 3 — Umsetzung (Hands-Off)
-- Nach erteilter **Freigabe** setzt der Agent alle freigegebenen Einstellungen selbstständig per Browser-Automation am Router um (keine manuellen Klick-Anleitungen an den Kunden/Anwender delegieren).
+- Nach erteilter **Freigabe** setzt der Agent alle freigegebenen Einstellungen selbstständig per Browser-Automation am Router um (keine manuellen Klick-Anleitungen an Kund:innen oder Nutzer:innen delegieren).
 - Nach Übernahme der WLAN-/DNS-/Priorisierungs-Einstellungen ca. 60 Sekunden warten, bis sich die Funkmodule stabilisiert haben und Clients neu verbunden sind.
 
 ### Phase 4 — Vorher/Nachher-Verifikation & DSGVO-Abschluss
@@ -72,3 +73,4 @@ Zu Beginn eines Kundenauftrags wählt der Anwender exakt einen Modus:
 | `02_PRIVACY_UND_UEBERGABE.md` | Verbindlicher DSGVO- & Privacy-Check vor Abschluss |
 | `03_KUNDEN_NACHWEIS_VORLAGE.md` | Kundenfertige Vorher/Nachher-Auswertung mit Verständnishilfe |
 | `04_AGENT_STARTER_PROMPTS.md` | Kopierfertige Starter-Prompts & Pflicht-Eingangsabfrage für jeden Kundenauftrag |
+| `05_MODUL_REMOTE_EINSATZ.md` | Remote-Einsatz & Fernwartung über 100+ km (RustDesk, Windows-PowerShell, Remote-ADB) |
