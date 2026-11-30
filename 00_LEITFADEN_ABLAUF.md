@@ -7,7 +7,7 @@
 
 ## Einstieg: Starter-Prompts & Quick-Select-Auswahlbalken
 
-Für den sofortigen Start eines Kundenauftrags siehe **[`04_AGENT_STARTER_PROMPTS.md`](04_AGENT_STARTER_PROMPTS.md)** (inkl. kopierfertiger Starter-Prompts und der 4 Pflicht-Eingangsfragen).
+Für den sofortigen Start eines Kundenauftrags siehe **[`04_AGENT_STARTER_PROMPTS.md`](04_AGENT_STARTER_PROMPTS.md)** (inkl. kopierfertiger Starter-Prompts und der 6 Pflicht-Eingangsfragen).
 
 Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Techniker:in exakt einen Modus:
 
@@ -18,6 +18,9 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 - **Modus `[A]`:** Führt ausschließlich `01_MODUL_WLAN_ROUTER.md` + `scripts/wlan_diag.sh` + `03_KUNDEN_NACHWEIS_VORLAGE.md` aus.
 - **Modus `[B]`:** Führt ausschließlich `02_MODUL_ANDROID_TV_DEBLOAT.md` + `03_KUNDEN_NACHWEIS_VORLAGE.md` aus.
 - **Modus `[C]`:** Führt erst **Teil 1 (Heimnetz & WLAN)** sauber zu Ende (stabile Funk- und DNS-Basis) und anschließend **Teil 2 (`02_MODUL_ANDROID_TV_DEBLOAT.md`)** darauf aufbauend aus.
+- **Werbefreies YouTube (SmartTube, bei Modus `[B]`/`[C]`):**  
+  `[Ja] SmartTube mitinstallieren | [Nein] Ohne SmartTube fortfahren`  
+  Nur bei **Ja** wird SmartTube (`armeabi-v7a` aus `yuliskov/SmartTube`) im isolierten Temp-Verzeichnis `/tmp/heimnetz_session_<TIMESTAMP>/` geladen und installiert; bei **Nein** wird nichts Zusätzliches installiert.
 - **Automatische Remote-Weiche (bei Frage 5 = `[B]` Remote Windows oder `[C]` Remote macOS):**
   - **Kein lokaler Scan!** Weder `scripts/wlan_diag.sh` noch einen lokalen Subnetz-/ADB-Scan auf dem Rechner der Techniker:innen starten.
   - Sofort als ersten Schritt den fertigen **Kopier-Nachrichten-Block für Kund:innen** aus `05_MODUL_REMOTE_EINSATZ.md` ausgeben (inkl. `https://rustdesk.com/`, Hinweis „ohne Installation direkt starten“ und „ID + Einmalpasswort durchgeben“) und am **Remote-STOPP-Gate** anhalten, bis die Fernwartungs-Verbindung steht.

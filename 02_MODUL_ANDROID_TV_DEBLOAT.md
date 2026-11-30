@@ -136,9 +136,34 @@ adb shell settings put global animator_duration_scale 0.0
 adb shell settings put global hdmi_control_enabled 1
 ```
 
-### 3. Abschluss-Härtung: USB-Debugging deaktivieren
-Nach Abschluss der Verifikation (Phase 4) `USB-Debugging` bzw. Netzwerk-ADB auf dem Stick wieder ausschalten, damit Port `5555` im Heimnetz geschlossen ist:
+### 3. Optionale App-Installation (nur bei „Ja“): Werbefreies YouTube (SmartTube)
+Wurde in der Eingangsabfrage **`[Ja] SmartTube mitinstallieren`** gewählt (bei **`[Nein]`** diesen Schritt komplett überspringen):
+
 ```bash
+# 1. Isoliertes Temp-Verzeichnis außerhalb des Repos anlegen
+SESSION_DIR="/tmp/heimnetz_session_$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$SESSION_DIR"
+
+# 2. Offizielles SmartTube-Release (armeabi-v7a) aus yuliskov/SmartTube laden & installieren
+APK_URL=$(curl -sL "https://api.github.com/repos/yuliskov/SmartTube/releases/latest" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('armeabi-v7a.apk')))")
+curl -fSL -o "${SESSION_DIR}/SmartTube_armeabi-v7a.apk" "$APK_URL"
+adb install -r "${SESSION_DIR}/SmartTube_armeabi-v7a.apk"
+
+# 3. Kurztest auf dem TV-Bildschirm
+adb shell monkey -p org.smarttube.stable 1
+```
+
+- **Google-Geräte-Login für eigenen Kanal:** Kund:innen können ihr eigenes YouTube-Konto in SmartTube bequem per **Geräte-Code-Anmeldung** (`youtube.com/activate` auf dem Smartphone) verknüpfen — ohne Passworteingabe auf dem TV-Stick.
+- **Browser-Fallback (nur bei ausdrücklichem Browser-Wunsch):** Ausschließlich einen nativen Android-TV-Browser wie **TV Bro** (`truefedex/tv-bro`, `armeabi-v7a`, D-Pad-Steuerung & Leanback-Icon) verwenden — **keine** Smartphone-Browser (wie Brave/Chrome Mobile), da diese auf dem TV-Stick im Hochformat ohne D-Pad-Steuerung nicht bedienbar sind.
+
+### 4. Abschluss-Härtung & Auto-Cleanup (USB-Debugging deaktivieren)
+Nach Abschluss der Verifikation (Phase 4) das temporäre Sitzungsverzeichnis restlos löschen und `USB-Debugging` bzw. Netzwerk-ADB auf dem Stick wieder ausschalten, damit Port `5555` im Heimnetz geschlossen ist:
+```bash
+# Temporäres Sitzungsverzeichnis restlos löschen & Nicht-Existenz prüfen
+rm -rf "$SESSION_DIR"
+test ! -d "$SESSION_DIR" && echo "TMP_CLEANUP_OK"
+
 # ADB über Netzwerk / Entwickleroptionen sauber schließen
 adb shell settings put global adb_enabled 0
 adb disconnect
