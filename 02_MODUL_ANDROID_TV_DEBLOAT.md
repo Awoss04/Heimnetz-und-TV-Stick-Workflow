@@ -1,0 +1,131 @@
+# 02 — Modul: Android-TV- & Streaming-Stick-Optimierung (Debloating & Tuning)
+
+> **Einsatzbereich:** Xiaomi Mi TV Stick (insb. Android TV 9/11), Chromecast mit Google TV, Nvidia Shield, Fire TV / Android-TV-Boxen.  
+> **Prinzip:** Erst per `adb` messen, **Pflicht-Whitelist** per Auswahlbalken bestätigen, nach **Freigabe** dauerhaft debloaten (inkl. lokalem Undo-Skript), danach Vorher/Nachher verifizieren und USB-Debugging wieder schließen.
+
+---
+
+## Phase 1 — ADB-Diagnose (Read-Only)
+
+> **Einmalige Hardware-Ausnahme (Hands-Off):** Falls am TV-Bildschirm beim ersten `adb connect` das Fenster *„USB-Debugging zulassen?“* erscheint, den Anwender kurz um einmalige Bestätigung per TV-Fernbedienung (*„Immer von diesem Computer zulassen“ → OK*) bitten.
+
+```bash
+# 1. Verbindung zum Streaming-Stick aufbauen
+adb connect <DEVICE_IP>:5555
+adb devices
+
+# 2. Modell, Android-Version & RAM/Swap auslesen
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell free -m
+
+# 3. Freier interner Speicher (/data)
+adb shell df -h /data
+
+# 4. WLAN-Band, RSSI & Link-Rate (anonymisiert)
+adb shell dumpsys wifi | grep -E "Link speed|RSSI|Frequency|mWifiInfo" | head -n 10
+
+# 5. Laufende Hintergrundprozesse & vollständige Paketliste
+adb shell ps -A -o NAME,RSS | sort -k2 -nr | head -n 25
+adb shell pm list packages
+adb shell pm list packages -3
+```
+
+### Kurze Smart-TV-Umfeldprüfung (falls Stick an älterem TV hängt)
+- Läuft der Fernseher selbst noch auf einem veralteten / End-of-Life Smart-TV-System (z. B. altes Tizen, webOS, Android TV < 9)?
+  - **Empfehlung:** Alten TV komplett vom WLAN/LAN trennen (Angriffsfläche & Hintergrund-Telemetrie eliminieren) und **ausschließlich** den optimierten Streaming-Stick per HDMI-CEC als Zuspieler nutzen.
+
+---
+
+## Phase 2 — Pflicht-Whitelist & ⛔ STOPP-Gate
+
+Vor jedem Entfernen von Apps muss der Kunde/Anwender **zwingend** per Auswahlbalken festlegen, welche Apps auf dem Stick erhalten bleiben:
+
+```text
+Welche Apps sollen ZWINGEND erhalten bleiben? (Mehrfachauswahl / Ergänzung)
+[1] Prime Video   [2] YouTube   [3] IPTV-/Medien-App (z. B. Televizo / Kodi)
+[4] Google Play Store   [5] File Manager / Downloader   [6] Weitere: <ergänzen>
+```
+
+### Typische Bloatware-Kandidaten (nur entfernen, wenn NICHT auf der Whitelist)
+- Vorinstallierte Werbe-/Empfehlungs-Dienste, nicht genutzte Partner-Streaming-Apps (z. B. vorinstallierte Pay-TV-Promos), Hersteller-Telemetrie/Analytics-Stubs.
+- **Niemals entfernen:** System-UI, `com.android.tv.settings`, `com.google.android.tvlauncher` (außer explizit alternativer Launcher gewünscht), Audio/Codec-Dienste, Input-/Remote-Services.
+
+### Kompaktes STOP-Gate
+Nach Vorlage der konkreten Paketliste (inkl. Vorher-Werten) das 1-Wort-OK einholen:
+
+```text
+[Freigabe] Debloating (mit Undo-Skript) & UI-/CEC-Tuning ausführen  |  [Anpassen] Paketliste ändern
+```
+
+---
+
+## Phase 3 — Dauerhaftes Debloating, Undo-Skript & Tuning (Hands-Off)
+
+### 1. Lokales Undo-Skript vorab anlegen (ohne Kundendaten)
+> **Warum `pm uninstall -k --user 0` statt `pm disable-user`?**  
+> Auf vielen Android-9-TV-Sticks (z. B. Mi TV Stick) werden per `pm disable-user` deaktivierte Hersteller-Apps beim nächsten Neustart automatisch wieder reaktiviert. `pm uninstall -k --user 0 <paketname>` entfernt das Paket sauber für den aktiven Nutzer (`user 0`) und bleibt reboot-fest — lässt sich aber jederzeit per `cmd package install-existing` wiederherstellen.
+
+```bash
+# Lokales Undo-Skript initialisieren (keine IPs/MACs/Namen speichern)
+UNDO_SCRIPT="./scripts/undo_debloat_<DEVICE_ALIAS>.sh"
+cat <<'EOF' > "$UNDO_SCRIPT"
+#!/usr/bin/env bash
+# Automatisches Undo-Skript für Android-TV-Debloating
+# Nutzung: ./undo_debloat_<DEVICE_ALIAS>.sh <DEVICE_IP>
+set -u
+DEVICE_IP="${1:?Bitte <DEVICE_IP> als Argument übergeben}"
+adb connect "${DEVICE_IP}:5555"
+EOF
+chmod +x "$UNDO_SCRIPT"
+```
+
+Für jedes freigegebene Bloatware-Paket `<paketname>`:
+```bash
+# Paket dauerhaft für user 0 entfernen
+adb shell pm uninstall -k --user 0 <paketname>
+
+# Wiederherstellungsbefehl direkt ins Undo-Skript schreiben
+echo "adb shell cmd package install-existing <paketname>" >> "$UNDO_SCRIPT"
+# (Falls UI/Settings-Pakete nur deaktiviert wurden: adb shell pm enable <paketname>)
+```
+
+### 2. Speicher-, UI- & HDMI-CEC-Tuning
+```bash
+# Alte Caches & Installer-Reste bereinigen
+adb shell pm trim-caches 512M
+# Optional: manuell abgelegte APK-Installer in /sdcard/Download prüfen & nach Freigabe löschen
+adb shell ls -lh /sdcard/Download
+
+# Animationsskalen auf 0.0 setzen (sofort spürbar schnellere Menü-Reaktion)
+adb shell settings put global window_animation_scale 0.0
+adb shell settings put global transition_animation_scale 0.0
+adb shell settings put global animator_duration_scale 0.0
+
+# HDMI-CEC aktivieren (Steuerung & Einschalten über TV/AVR-Fernbedienung)
+adb shell settings put global hdmi_control_enabled 1
+```
+
+### 3. Abschluss-Härtung: USB-Debugging deaktivieren
+Nach Abschluss der Verifikation (Phase 4) `USB-Debugging` bzw. Netzwerk-ADB auf dem Stick wieder ausschalten, damit Port `5555` im Heimnetz geschlossen ist:
+```bash
+# ADB über Netzwerk / Entwickleroptionen sauber schließen
+adb shell settings put global adb_enabled 0
+adb disconnect
+```
+
+---
+
+## Phase 4 — Vorher/Nachher-Verifikation
+
+Vor dem Deaktivieren von `adb_enabled 0` dieselben Kennzahlen wie in Phase 1 erfassen:
+
+```bash
+adb shell df -h /data
+adb shell free -m
+adb shell ps -A -o NAME,RSS | sort -k2 -nr | head -n 20
+adb shell settings get global window_animation_scale
+adb shell settings get global hdmi_control_enabled
+```
+
+Ergebnisse in `03_KUNDEN_NACHWEIS_VORLAGE.md` eintragen (inkl. Hinweis auf das lokale Undo-Skript) und abschließend den Privacy-Check (`02_PRIVACY_UND_UEBERGABE.md`) durchführen.

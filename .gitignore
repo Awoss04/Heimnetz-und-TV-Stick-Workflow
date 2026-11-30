@@ -1,0 +1,24 @@
+# macOS & System
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Umgebung & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Lokale Messberichte & Kunden-Artefakte (DSGVO-Schutz)
+*messreport*
+*Messreport*
+*report*
+*Report*
+!03_KUNDEN_NACHWEIS_VORLAGE.md
+
+# Lokale ADB-Undo-Skripte & Logs
+undo_debloat_*.sh
+scripts/undo_debloat_*.sh
+*.log
+*.tmp
