@@ -62,8 +62,9 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 1. **Nachher-Messung:**
    - Identischen Lauf `./scripts/wlan_diag.sh` im Modus `nachher` ausführen.
    - Router-Status im Browser gegenprüfen (gewählte Kanäle aktiv, DoT-Status grün/verbunden, Priorisierung sauber).
-2. **Kunden-Nachweis erstellen:**
-   - Messwerte in `03_KUNDEN_NACHWEIS_VORLAGE.md` (bzw. druckfertig in `03_KUNDEN_NACHWEIS_VORLAGE.html`) übertragen („Schwarz auf Weiß“ inkl. Verständnishilfe).
+2. **Kunden-Nachweis als PDF erstellen (PFLICHT):**
+   - Messwerte in `03_KUNDEN_NACHWEIS_VORLAGE.html` (bzw. `03_KUNDEN_NACHWEIS_VORLAGE.md`) übertragen („Schwarz auf Weiß“ inkl. Verständnishilfe, DSGVO-anonymisiert).
+   - **Verbindlicher PDF-Export:** Daraus **immer** ein fertiges Kunden-PDF (`Kunden_Nachweis_<DATUM>.pdf`, per `.gitignore` geschützt) über Headless Chrome (`--headless --print-to-pdf --no-pdf-header-footer`) erzeugen, die temporäre HTML-Datei im Session-Ordner danach löschen und den PDF-Pfad verlinken.
 3. **DSGVO- & Session-Hygiene (`06_PRIVACY_UND_UEBERGABE.md`):**
    - Im Router ausloggen, Browser-Session schließen.
    - Prüfen, dass im gesamten Workflow-Ordner **keine** echten MAC-Adressen, SSIDs, öffentlichen IPs, Seriennummern, Passwörter oder personenbezogenen Kundendaten verblieben sind.

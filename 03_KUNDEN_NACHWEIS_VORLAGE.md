@@ -1,73 +1,66 @@
-# 03 — Nachweis für Kund:innen: Heimnetz- & WLAN-Optimierung (Vorher / Nachher)
+# 03 — Nachweis für Kund:innen: Heimnetz- & TV-Stick-Optimierung (Vorher / Nachher)
 
 > **DSGVO-Hinweis:** Keine echten Namen der Kund:innen, Adressen, Passwörter, MAC-Adressen, SSIDs oder öffentlichen IP-Adressen in diese Vorlage eintragen.
 
 **Datum:** `YYYY-MM-DD`  
-**Router-Modell:** `<ROUTER_MODELL>` (z. B. FRITZ!Box 6660 / 7590)  
+**Router-Modell:** `<ROUTER_MODELL>` (z. B. FRITZ!Box / Telekom Speedport)  
+**TV-Stick / Gerät:** `<TV_STICK_MODELL>` *(bei Bedarf ausfüllen)*  
 **Umfang:** `[x] Heimnetz & WLAN`  `[ ] TV-Stick` *(bei Bedarf ankreuzen)*
 
 ---
 
-## 1. Messwerte Schwarz auf Weiß (Vorher vs. Nachher)
+## Kurzfassung: Was hat sich für Sie spürbar verbessert?
 
-| Messwert | Vorher | Nachher | Veränderung |
-|---|---:|---:|---:|
-| **Download-Durchsatz** (`networkQuality -s`) | `— Mbit/s` | `— Mbit/s` | `—` |
-| **Upload-Durchsatz** (`networkQuality -s`) | `— Mbit/s` | `— Mbit/s` | `—` |
-| **Responsiveness / Last-Stabilität (RPM)** | `— RPM` | `— RPM` | `—` |
-| **Gateway-Ping (Ruhe / avg)** | `— ms` | `— ms` | `—` |
-| **Gateway-Ping (unter Last / max)** | `— ms` | `— ms` | `—` |
-| **Paketverlust zum Router** | `— %` | `— %` | `—` |
-| **DNS-Antwortzeit (`dig`)** | `— ms` | `— ms` | `—` |
-| **2,4-GHz-Kanal & Breite** | `Auto / — MHz` | `Kanal — / 20 MHz` | `—` |
-| **5-GHz-Kanal & Breite** | `Auto (DFS?) / — MHz` | `Kanal 36–48 / 80 MHz` | `—` |
-| **DNS-Verschlüsselung (DoT)** | `Inaktiv` | `Aktiv (Zertifikat geprüft)` | `Abgesichert` |
+- **Stabileres WLAN ohne plötzliche Abbrüche:** Durch feste, störungsfreie Funkkanäle fallen Streams und Videocalls nicht mehr plötzlich aus.
+- **Kein Ruckeln mehr bei gleichzeitiger Nutzung:** Selbst wenn jemand große Dateien hochlädt oder ein Backup läuft, bleibt Ihr Netz reaktionsschnell.
+- **Flüssiger TV-Stick mit mehr Speicher:** Unnötige Hintergrund-Apps und Bremsen wurden entfernt — Menüs reagieren sofort, und der Stick nutzt jetzt das schnelle 5-GHz-WLAN.
 
 ---
 
-## 2. Durchgeführte Optimierungen (Kurzprotokoll)
+## 1. Heimnetz & WLAN — Vorher vs. Nachher (einfach erklärt)
 
-- [ ] **2,4-GHz-Band bereinigt:** Störungsfreien Kanal (`1`, `6` oder `11`) mit `20 MHz` WLAN-Koexistenz gesetzt.
-- [ ] **5-GHz-Band stabilisiert:** Festen non-DFS-Kanal (`36–48`) mit `80 MHz` fixiert — keine Radar-Zwangspausen mehr.
-- [ ] **DNS & Privatsphäre gehärtet:** Schnellen Resolver (`1.1.1.1` / `9.9.9.9`) mit **DNS over TLS (DoT)** inkl. Zertifikatsprüfung aktiviert.
-- [ ] **Priorisierung & Puffer optimiert:** Pauschalregeln („Alle Geräte“) entfernt, Arbeits-/Streaming-Geräte gezielt priorisiert, Leitungspegel geprüft.
-
----
-
-## 3. Verständnishilfe: Was bedeuten die Werte für Ihren Alltag?
-
-- **WLAN-Durchsatz (Download / Upload in Mbit/s):**  
-  Zeigt, wie viele Daten gleichzeitig durch Ihr WLAN passen. Wichtig für 4K-Streaming, große Downloads und Cloud-Backups.
-- **Latenz (Ping in ms) & Responsiveness (RPM — *Rounds Per Minute*):**  
-  Misst, wie schnell das Netz reagiert, *während* jemand anderes lädt oder streamt. Hohe RPM-Werte (z. B. > 500–1.000) und ein niedriger Last-Ping bedeuten: Videocalls (Teams/Zoom), Online-Gaming und Webseiten bleiben flüssig, ohne zu ruckeln („kein Bufferbloat“).
-- **Kanalstabilität (non-DFS 36–48 & 20-MHz-Koexistenz):**  
-  Viele Router wählen automatisch sogenannte DFS-Kanäle (ab Kanal 52). Erkennt der Router dort ein Wetter- oder Flugradar, muss er das 5-GHz-WLAN kurz abschalten — Streams brechen ab. Auf den Kanälen **36–48** passiert das nicht; im 2,4-GHz-Band verhindert **20 MHz** Störungen mit Nachbarnetzen.
-- **DoT-Verschlüsselung (DNS over TLS):**  
-  Normalerweise fragt ein Router unverschlüsselt im Klartext nach Webadressen. Mit **DoT** werden diese Anfragen verschlüsselt und per Zertifikat gegen Manipulation geschützt — schneller und datenschutzfreundlicher.
+| Was wurde gemessen? | Vorher | Nachher | Was bedeutet das für Sie im Alltag? |
+|---|---:|---:|---|
+| **Download-Tempo** *(Wie schnell laden Filme, Updates & Webseiten?)* | `— Mbit/s` | `— Mbit/s` | `z. B. Schnelleres Laden von 4K-Streams und Downloads` |
+| **Upload-Tempo** *(Wie schnell senden Sie Fotos, Backups & Video-Bild?)* | `— Mbit/s` | `— Mbit/s` | `z. B. Tariflimit voll erreicht — Videocalls & Cloud-Uploads laufen flüssig` |
+| **Reaktionsgeschwindigkeit unter Last** *(RPM — bleibt das Netz flüssig, wenn viel los ist?)* | `— RPM` | `— RPM` | `z. B. Höhere Reaktionsfähigkeit: Webseiten & Calls haken nicht, wenn andere laden` |
+| **Antwortzeit zum Router unter Last** *(Verzögerung / „Denkpause“ in Millisekunden)* | `— ms` | `— ms` | `z. B. Niedrigere Verzögerung — deutlich weniger Stocken bei Video-Telefonie` |
+| **Paketverlust zum Router** *(Gehen Daten unterwegs verloren?)* | `— %` | `— %` | `0 % = Jedes Datenpaket kommt sauber an` |
+| **Webadress-Auflösung (DNS)** *(Wie schnell findet der Router Internetseiten?)* | `— ms` | `— ms` | `Schneller & datenschutzfreundlicher Seitenaufbau` |
+| **2,4-GHz-Funkkanal** *(Reichweite & Smart-Home)* | `Auto / — MHz` | `Kanal — / 20 MHz` | `Sauberer Kanal ohne Störungen durch Nachbar-WLANs` |
+| **5-GHz-Funkkanal** *(Schnelles WLAN für Laptop & TV)* | `Auto (DFS?) / — MHz` | `Kanal 36–48 / 80 MHz` | `Keine automatischen Radar-Zwangspausen (Abbrüche) mehr` |
+| **DNS-Verschlüsselung (DoT)** | `—` | `—` | `Schützt Webadress-Anfragen vor Mitlesen (sofern vom Router unterstützt)` |
 
 ---
 
-## 4. Android-TV- & Streaming-Stick-Optimierung (Vorher / Nachher)
+## 2. Was wurde am Router konkret gemacht?
+
+- [ ] **Nachbar-Störungen im 2,4-GHz-WLAN beseitigt:** Festen, freien Kanal (`1`, `6` oder `11`) mit schmaler `20 MHz`-Einstellung gewählt.
+- [ ] **5-GHz-WLAN gegen Abbrüche abgesichert:** Festen Kanal (`36–48`) ohne Radar-Erkennung gewählt — keine plötzlichen Zwangspausen mehr.
+- [ ] **Schnelleren Adressdienst (DNS) eingerichtet:** Auf `1.1.1.1` (Cloudflare) bzw. `9.9.9.9` (Quad9) umgestellt (inkl. DoT, sofern unterstützt).
+- [ ] **Wichtige Geräte bevorzugt (Priorisierung):** Arbeits-Laptop und TV-Gerät werden bei vollem Netz bevorzugt behandelt.
+
+---
+
+## 3. TV-Stick-Optimierung — Vorher vs. Nachher (einfach erklärt)
 
 *(Ausfüllen bei Modus `[B]` oder `[C]`)*
 
-**Geräte-Modell:** `<TV_STICK_MODELL>` (z. B. Xiaomi Mi TV Stick, Android `<VERSION>`)  
-**Bestätigte Whitelist:** `<z. B. Prime Video, YouTube, Televizo, Play Store, File Manager>`
+**Bestätigte Wunsch-Apps (bleiben erhalten):** `<z. B. Prime Video, IPTV-Apps, Play Store>`
 
-| Messwert / Einstellung | Vorher | Nachher | Veränderung |
-|---|---:|---:|---:|
-| **Freier Speicher (`/data`)** | `— MB` | `— MB` | `—` |
-| **Freier Arbeitsspeicher (RAM)** | `— MB` | `— MB` | `—` |
-| **Swap-Auslastung** | `— MB` | `— MB` | `—` |
-| **Laufende Bloatware-Prozesse** | `—` | `0 (entfernt)` | `Entlastet` |
-| **UI-Animationen (`window/transition/animator`)** | `1.0` | `0.0` | `Sofortige Reaktion` |
-| **HDMI-CEC (`hdmi_control_enabled`)** | `—` | `1 (Aktiv)` | `Komfortsteuerung` |
-| **USB-/Netzwerk-Debugging (nach Abschluss)** | `Aktiv` | `Deaktiviert (0)` | `Abgesichert` |
+| Was wurde optimiert? | Vorher | Nachher | Was bedeutet das für Sie beim Fernsehen? |
+|---|---:|---:|---|
+| **Freier Speicherplatz auf dem Stick** | `— MB` | `— MB` | `Mehr freier Platz verhindert Abstürze, Ruckler und „Speicher voll“-Meldungen` |
+| **Freier Arbeitsspeicher (RAM)** | `— MB` | `— MB` | `Weniger Hintergrund-Ballast = Apps starten schneller` |
+| **Ungenutzte / vorinstallierte Apps** | `—` | `Sauber entfernt` | `Kein heimlicher Speicher- und Leistungsverbrauch im Hintergrund` |
+| **Menü-Geschwindigkeit (Animationen)** | `Standard (langsam)` | `Sofort (0.0)` | `Die Oberfläche reagiert sofort auf jeden Tastendruck der Fernbedienung` |
+| **Fernbedienungs-Komfort (HDMI-CEC)** | `—` | `Aktiv (1)` | `Fernseher & Stick lassen sich bequem mit einer Fernbedienung steuern` |
+| **Sicherheits-Schnittstelle (ADB)** | `Für Wartung offen` | `Wieder geschlossen` | `Nach Abschluss wieder sicher abgesperrt — kein Zugriff aus dem Heimnetz möglich` |
 
-- **Wiederherstellung (Undo-Skript):** Alle entfernten vorinstallierten Apps wurden nicht unwiderruflich gelöscht, sondern über `pm uninstall -k --user 0` deaktiviert/entfernt; ein lokales Undo-Skript (`undo_debloat_<DEVICE_ALIAS>.sh`) liegt für eine etwaige Einzel-Wiederherstellung bereit.
+- **Sicherheit & Rückgängig-Funktion:** Alle entfernten Apps können bei Bedarf jederzeit über das lokal gespeicherte Wiederherstellungs-Skript (`scripts/undo_debloat_<DEVICE_ALIAS>.sh`) zurückgeholt werden.
 
 ---
 
-## 5. Hinweise / Nächste Schritte (falls zutreffend)
+## 4. Hinweise / Nächste Schritte
 
-- `<Keine offenen Punkte / oder z. B. Hinweis auf Leitungsfehler beim Provider / alten Smart-TV vom WLAN getrennt>`
+- `<Keine offenen Punkte / oder konkrete Empfehlung>`

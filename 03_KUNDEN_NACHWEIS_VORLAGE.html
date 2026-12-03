@@ -3,111 +3,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nachweis: Heimnetz- &amp; TV-Stick-Optimierung (Vorher / Nachher)</title>
+  <title>Optimierungsbericht: Heimnetz &amp; Streaming-System (Vorher / Nachher)</title>
   <style>
+    @page {
+      size: A4;
+      margin: 13mm 14mm;
+    }
     :root {
       --bg: #ffffff;
       --surface: #f8fafc;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #1d4ed8;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --accent: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #065f46;
     }
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     body {
       margin: 0;
       padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--navy);
       background: var(--bg);
-      line-height: 1.5;
-      font-size: 14px;
+      line-height: 1.45;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
     }
-    .page { max-width: 900px; margin: 0 auto; }
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .brand-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #0f172a 0%, #1e40af 65%, #3b82f6 100%);
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
     header {
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 12px;
-      margin-bottom: 20px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 14px;
     }
-    h1 { margin: 0; font-size: 20px; color: var(--text); }
-    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+    }
+    .subtitle {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 16px;
-      margin-bottom: 22px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
     }
-    .meta-item strong { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
-    h2 {
-      font-size: 15px;
-      margin: 22px 0 10px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
+    .meta-item strong {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .meta-item span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 700;
       color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 3px;
+    }
+    .kpi-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .summary-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+    .summary-box .title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .summary-box ul {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--slate);
+    }
+    .summary-box li { margin-bottom: 3px; }
+    .summary-box li:last-child { margin-bottom: 0; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-strong);
+      break-after: avoid;
+    }
+    .sec-num {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
     }
     table {
       width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-      font-size: 13px;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+      break-inside: avoid;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 7px 9px;
       text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
     }
-    th { background: var(--surface); font-weight: 600; }
-    td.num, th.num { text-align: right; }
-    .badge-ok {
-      display: inline-block;
-      background: var(--ok-bg);
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fafcff; }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+    }
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    td.after-val {
+      font-weight: 700;
       color: var(--ok-text);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
     }
-    ul.checklist { list-style: none; padding: 0; margin: 0 0 16px; }
-    ul.checklist li { margin-bottom: 6px; padding-left: 22px; position: relative; }
-    ul.checklist li::before { content: "☑"; position: absolute; left: 0; color: var(--accent); }
-    .help-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+    .explain {
+      display: block;
+      color: var(--muted);
+      font-size: 10.5px;
+      margin-top: 1px;
     }
-    .help-card {
+    .whitelist-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      margin-bottom: 8px;
+      color: var(--slate);
     }
-    .help-card strong { display: block; margin-bottom: 4px; color: var(--text); }
     .note {
       background: var(--surface);
-      border-left: 3px solid var(--accent);
-      padding: 10px 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 8px;
+      break-inside: avoid;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      background: var(--surface-alt);
+      padding: 1px 4px;
+      border-radius: 3px;
     }
     footer {
-      margin-top: 28px;
-      padding-top: 10px;
+      margin-top: 16px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 10px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -115,110 +280,108 @@
       gap: 8px;
     }
     @media print {
-      body { padding: 0; font-size: 12px; }
+      body { padding: 0; font-size: 11.5px; }
       .page { max-width: none; }
-      h2 { break-after: avoid; }
-      table, .help-card { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <main class="page">
+    <div class="brand-bar"></div>
     <header>
       <div>
-        <h1>Nachweis: Heimnetz- &amp; TV-Stick-Optimierung</h1>
-        <p class="subtitle">Vorher-/Nachher-Auswertung („Schwarz auf Weiß“) — DSGVO-anonymisiert</p>
+        <div class="eyebrow">Technischer Optimierungsbericht</div>
+        <h1>Heimnetz- &amp; TV-Stick-Optimierung (Vorher / Nachher)</h1>
+        <p class="subtitle">Messbar dokumentiert &amp; verständlich erklärt — DSGVO-anonymisiert</p>
       </div>
-      <span class="badge-ok">Status: Verifiziert</span>
+      <span class="status-pill"><span class="status-dot"></span> Geprüft &amp; Verifiziert</span>
     </header>
 
     <section class="meta-grid" aria-label="Einsatzdaten">
       <div class="meta-item"><strong>Datum</strong><span>YYYY-MM-DD</span></div>
       <div class="meta-item"><strong>Router-Modell</strong><span>&lt;ROUTER_MODELL&gt;</span></div>
       <div class="meta-item"><strong>TV-Stick / Gerät</strong><span>&lt;TV_STICK_MODELL&gt;</span></div>
-      <div class="meta-item"><strong>Umfang</strong><span>[ ] Heimnetz &amp; WLAN &nbsp; [ ] TV-Stick</span></div>
+      <div class="meta-item"><strong>Leistungsumfang</strong><span>[ ] WLAN &nbsp; [ ] TV-Stick</span></div>
     </section>
 
-    <h2>1. Heimnetz &amp; WLAN — Messwerte Vorher vs. Nachher</h2>
+    <section class="kpi-grid" aria-label="Wichtigste Verbesserungen">
+      <div class="kpi-card">
+        <div class="kpi-val">—</div>
+        <div class="kpi-label">Reaktionsfähigkeit</div>
+        <div class="kpi-sub">Unter Last (RPM)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">—</div>
+        <div class="kpi-label">Last-Verzögerung</div>
+        <div class="kpi-sub">Weniger Stocken</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">—</div>
+        <div class="kpi-label">TV-Stick Funklink</div>
+        <div class="kpi-sub">Stabiles 5-GHz-Band</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">—</div>
+        <div class="kpi-label">Freier Speicher</div>
+        <div class="kpi-sub">Auf dem TV-Stick</div>
+      </div>
+    </section>
+
+    <section class="summary-box">
+      <strong class="title">Kurzfassung: Was hat sich für Sie spürbar verbessert?</strong>
+      <ul>
+        <li><strong>Kein plötzliches WLAN-Abreißen mehr:</strong> Feste, störungsfreie Kanäle verhindern Radar-Zwangspausen und Nachbar-Störungen.</li>
+        <li><strong>Flüssige Videocalls &amp; Streams trotz Parallel-Nutzung:</strong> Verzögerungen unter Last wurden stark reduziert.</li>
+        <li><strong>Schnellerer TV-Stick mit mehr Speicher:</strong> Überflüssige Hintergrund-Apps entfernt, Menüs reagieren sofort.</li>
+      </ul>
+    </section>
+
+    <div class="section-head"><span class="sec-num">01</span><h2>Heimnetz &amp; WLAN — Vorher vs. Nachher</h2></div>
     <table>
       <thead>
         <tr>
-          <th>Messwert</th>
-          <th class="num">Vorher</th>
-          <th class="num">Nachher</th>
-          <th class="num">Veränderung</th>
+          <th style="width: 28%;">Messwert / Bereich</th>
+          <th class="num" style="width: 14%;">Vorher</th>
+          <th class="num" style="width: 14%;">Nachher</th>
+          <th>Was bedeutet das für Sie im Alltag?</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>Download-Durchsatz</strong> (<code>networkQuality -s</code>)</td><td class="num">— Mbit/s</td><td class="num">— Mbit/s</td><td class="num">—</td></tr>
-        <tr><td><strong>Upload-Durchsatz</strong> (<code>networkQuality -s</code>)</td><td class="num">— Mbit/s</td><td class="num">— Mbit/s</td><td class="num">—</td></tr>
-        <tr><td><strong>Responsiveness / Last-Stabilität (RPM)</strong></td><td class="num">— RPM</td><td class="num">— RPM</td><td class="num">—</td></tr>
-        <tr><td><strong>Gateway-Ping (Ruhe / avg)</strong></td><td class="num">— ms</td><td class="num">— ms</td><td class="num">—</td></tr>
-        <tr><td><strong>Gateway-Ping (unter Last / max)</strong></td><td class="num">— ms</td><td class="num">— ms</td><td class="num">—</td></tr>
-        <tr><td><strong>Paketverlust zum Router</strong></td><td class="num">— %</td><td class="num">— %</td><td class="num">—</td></tr>
-        <tr><td><strong>DNS-Antwortzeit</strong></td><td class="num">— ms</td><td class="num">— ms</td><td class="num">—</td></tr>
-        <tr><td><strong>2,4-GHz-Kanal &amp; Breite</strong></td><td class="num">Auto / — MHz</td><td class="num">Kanal — / 20 MHz</td><td class="num">—</td></tr>
-        <tr><td><strong>5-GHz-Kanal &amp; Breite</strong></td><td class="num">Auto / — MHz</td><td class="num">Kanal 36–48 / 80 MHz</td><td class="num">—</td></tr>
-        <tr><td><strong>DNS-Verschlüsselung (DoT)</strong></td><td class="num">Inaktiv</td><td class="num">Aktiv (Zertifikat geprüft)</td><td class="num">Abgesichert</td></tr>
+        <tr><td><strong>Download-Tempo</strong><span class="explain">Wie schnell laden Filme &amp; Seiten?</span></td><td class="num">— Mbit/s</td><td class="num after-val">— Mbit/s</td><td>—</td></tr>
+        <tr><td><strong>Upload-Tempo</strong><span class="explain">Wie schnell senden Sie Fotos &amp; Video-Bild?</span></td><td class="num">— Mbit/s</td><td class="num after-val">— Mbit/s</td><td>—</td></tr>
+        <tr><td><strong>Reaktionsfähigkeit unter Last</strong><span class="explain">Bleibt das Netz flüssig, wenn viel los ist?</span></td><td class="num">— RPM</td><td class="num after-val">— RPM</td><td>—</td></tr>
+        <tr><td><strong>Verzögerung unter Last (Max)</strong><span class="explain">„Denkpause“ des Netzes bei Auslastung</span></td><td class="num">— ms</td><td class="num after-val">— ms</td><td>—</td></tr>
+        <tr><td><strong>Webadress-Auflösung (DNS)</strong><span class="explain">Wie schnell startet eine neue Webseite?</span></td><td class="num">— ms</td><td class="num after-val">— ms</td><td>—</td></tr>
+        <tr><td><strong>WLAN-Funkkanäle (2,4 &amp; 5 GHz)</strong><span class="explain">Störungsfreie „Fahrspuren“ durch die Luft</span></td><td class="num">Auto</td><td class="num after-val">Fest (1 &amp; 36–48)</td><td>—</td></tr>
       </tbody>
     </table>
 
-    <h2>2. Durchgeführte Optimierungen (Kurzprotokoll)</h2>
-    <ul class="checklist">
-      <li><strong>2,4-GHz-Band bereinigt:</strong> Störungsfreien Kanal (1, 6 oder 11) mit 20 MHz WLAN-Koexistenz gesetzt.</li>
-      <li><strong>5-GHz-Band stabilisiert:</strong> Festen non-DFS-Kanal (36–48) mit 80 MHz fixiert — keine Radar-Zwangspausen mehr.</li>
-      <li><strong>DNS &amp; Privatsphäre gehärtet:</strong> Schnellen Resolver (1.1.1.1 / 9.9.9.9) mit DNS over TLS (DoT) inkl. Zertifikatsprüfung aktiviert.</li>
-      <li><strong>Priorisierung &amp; Puffer optimiert:</strong> Pauschalregeln entfernt, Arbeits-/Streaming-Geräte gezielt priorisiert, Leitungspegel geprüft.</li>
-    </ul>
-
-    <h2>3. Verständnishilfe: Was bedeuten die Werte für Ihren Alltag?</h2>
-    <section class="help-grid">
-      <div class="help-card">
-        <strong>WLAN-Durchsatz (Mbit/s)</strong>
-        Zeigt, wie viele Daten gleichzeitig durch Ihr WLAN passen — wichtig für 4K-Streaming und Downloads.
-      </div>
-      <div class="help-card">
-        <strong>Latenz (Ping) &amp; RPM</strong>
-        Hohe RPM-Werte (&gt; 500–1.000) und niedriger Last-Ping bedeuten: Videocalls und Streams bleiben auch bei paralleler Last flüssig.
-      </div>
-      <div class="help-card">
-        <strong>Non-DFS-Kanäle (36–48)</strong>
-        Verhindert automatische Radar-Zwangspausen im 5-GHz-Band, die sonst zu plötzlichen Stream-Abbrüchen führen.
-      </div>
-      <div class="help-card">
-        <strong>DNS over TLS (DoT)</strong>
-        Verschlüsselt Webadress-Anfragen per Zertifikat — schneller und datenschutzfreundlicher als unverschlüsselter Provider-DNS.
-      </div>
-    </section>
-
-    <h2>4. Android-TV- &amp; Streaming-Stick-Optimierung (Vorher / Nachher)</h2>
-    <p><strong>Bestätigte Whitelist:</strong> &lt;z. B. Prime Video, YouTube, Play Store&gt;</p>
+    <div class="section-head"><span class="sec-num">02</span><h2>TV-Stick-Optimierung — Vorher vs. Nachher</h2></div>
+    <div class="whitelist-bar"><strong>Ihre Wunsch-Apps (bleiben erhalten):</strong> &lt;Whitelist&gt;</div>
     <table>
       <thead>
         <tr>
-          <th>Messwert / Einstellung</th>
-          <th class="num">Vorher</th>
-          <th class="num">Nachher</th>
-          <th class="num">Veränderung</th>
+          <th style="width: 28%;">Optimierter Bereich</th>
+          <th class="num" style="width: 14%;">Vorher</th>
+          <th class="num" style="width: 14%;">Nachher</th>
+          <th>Was bedeutet das für Sie beim Fernsehen?</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>Freier Speicher (<code>/data</code>)</strong></td><td class="num">— MB</td><td class="num">— MB</td><td class="num">—</td></tr>
-        <tr><td><strong>Freier Arbeitsspeicher (RAM)</strong></td><td class="num">— MB</td><td class="num">— MB</td><td class="num">—</td></tr>
-        <tr><td><strong>Swap-Auslastung</strong></td><td class="num">— MB</td><td class="num">— MB</td><td class="num">—</td></tr>
-        <tr><td><strong>UI-Animationen (<code>window/transition/animator</code>)</strong></td><td class="num">1.0</td><td class="num">0.0</td><td class="num">Sofortige Reaktion</td></tr>
-        <tr><td><strong>HDMI-CEC (<code>hdmi_control_enabled</code>)</strong></td><td class="num">—</td><td class="num">1 (Aktiv)</td><td class="num">Komfortsteuerung</td></tr>
-        <tr><td><strong>USB-/Netzwerk-Debugging (Abschluss)</strong></td><td class="num">Aktiv</td><td class="num">Deaktiviert (0)</td><td class="num">Abgesichert</td></tr>
+        <tr><td><strong>Freier Speicherplatz</strong><span class="explain">Platz für Streams, Puffer &amp; Updates</span></td><td class="num">— MB</td><td class="num after-val">— MB</td><td>—</td></tr>
+        <tr><td><strong>Freier Arbeitsspeicher (RAM)</strong><span class="explain">Reserve für flüssiges Umschalten</span></td><td class="num">— MB</td><td class="num after-val">— MB</td><td>—</td></tr>
+        <tr><td><strong>Menü-Geschwindigkeit</strong><span class="explain">Reaktion auf Tastendruck</span></td><td class="num">Standard</td><td class="num after-val">Sofort (0.0)</td><td>—</td></tr>
+        <tr><td><strong>Fernbedienung &amp; Sicherheit</strong><span class="explain">Steuerung &amp; Wartungszugang</span></td><td class="num">Offen</td><td class="num after-val">CEC aktiv / Sicher zu</td><td>—</td></tr>
       </tbody>
     </table>
 
     <div class="note">
-      <strong>Hinweis zur Wiederherstellung &amp; Hygiene:</strong> Alle entfernten vorinstallierten Apps wurden per <code>pm uninstall -k --user 0</code> deaktiviert (Undo-Skript <code>undo_debloat_&lt;DEVICE_ALIAS&gt;.sh</code> liegt bereit). Temporäre Sitzungsdateien wurden nach Abschluss vollständig gelöscht.
+      <strong>Wiederherstellung &amp; Datenschutz:</strong> Alle entfernten Apps können jederzeit über das lokale Wiederherstellungs-Skript zurückgeholt werden. Es wurden keine Passwörter, MAC-Adressen, SSIDs oder persönlichen Daten gespeichert.
     </div>
 
     <footer>
-      <span>DSGVO-Hinweis: Keine echten Namen, Passwörter, MAC-Adressen, SSIDs oder öffentlichen IPs gespeichert.</span>
-      <span>Druckfertige Vorlage — walzvisionary.de</span>
+      <span>DSGVO-konformer Technikbericht · Keine personenbezogenen Daten gespeichert</span>
+      <span>walzvisionary.de</span>
     </footer>
   </main>
 </body>

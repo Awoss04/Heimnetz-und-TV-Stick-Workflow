@@ -12,9 +12,10 @@ Vor dem Speichern eines Berichts oder dem Commit in ein Repository folgende Punk
 
 ---
 
-## Übergabe an Kund:innen („Schwarz auf Weiß“)
+## Übergabe an Kund:innen („Schwarz auf Weiß“ — PDF ist Pflicht)
 
 Für die strukturierte Vorher-/Nachher-Auswertung inklusive verständlicher Alltagserklärungen stehen zwei synchronisierte Vorlagen bereit:
 
 - **Markdown-Vorlage:** [`03_KUNDEN_NACHWEIS_VORLAGE.md`](03_KUNDEN_NACHWEIS_VORLAGE.md)
-- **Druckfertige Standalone-HTML-Vorlage (für PDF-Export ohne externe CDNs/Fonts):** [`03_KUNDEN_NACHWEIS_VORLAGE.html`](03_KUNDEN_NACHWEIS_VORLAGE.html)
+- **Druckfertige Standalone-HTML-Vorlage (Basis für den Pflicht-PDF-Export):** [`03_KUNDEN_NACHWEIS_VORLAGE.html`](03_KUNDEN_NACHWEIS_VORLAGE.html)
+- **Pflicht-PDF:** Bei **jedem** Abschluss zwingend ein anonymisiertes `Kunden_Nachweis_<DATUM>.pdf` (per Headless Chrome `--print-to-pdf` aus der HTML-Vorlage) erzeugen und übergeben (`*nachweis*.pdf` / `*Nachweis*.pdf` sind in `.gitignore` ausgeschlossen).
