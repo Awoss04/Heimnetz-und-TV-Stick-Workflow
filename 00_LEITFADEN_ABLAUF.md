@@ -41,6 +41,7 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
    - Ist ein Passwort erforderlich, pausiert der Agent kurz mit:  
      *„Login-Maske ist offen – bitte kurz Passwort eingeben und bestätigen.“*
    - Nach dem **„Weiter“** liest der Agent selbstständig aus: WLAN-Kanäle (2,4 GHz / 5 GHz), Kanalbreite, Radar-/DFS-Ereignisse, DNS-Konfiguration (inkl. DoT), Priorisierungsregeln sowie DOCSIS-/DSL-/Glasfaser-Sync-Pegel und Fehlerzähler.
+   - **Ausnahme (explizit übergebene lokale Router-Zugangsdaten):** Übergibt die anfragende Person die lokalen Router-Daten ausdrücklich im Chat (z. B. Foto des Geräteaufklebers mit Aufforderung zum direkten Login), loggt sich der Agent direkt selbstständig ein — **ohne** Passwörter, WLAN-Schlüssel, SSIDs, MACs oder Seriennummern jemals zu speichern oder im Klartext zu loggen.
    - *Regel:* Niemals Passwörter, WLAN-Schlüssel oder Session-Tokens speichern oder loggen.
 
 ### Phase 2 — Plan & ⛔ STOPP-Gate
@@ -65,11 +66,12 @@ Zu Beginn eines Kundenauftrags wählt die anfragende Person bzw. der/die Technik
 2. **Kunden-Nachweis als PDF erstellen (PFLICHT):**
    - Messwerte in `03_KUNDEN_NACHWEIS_VORLAGE.html` (bzw. `03_KUNDEN_NACHWEIS_VORLAGE.md`) übertragen („Schwarz auf Weiß“ inkl. Verständnishilfe, DSGVO-anonymisiert).
    - **Verbindlicher PDF-Export:** Daraus **immer** ein fertiges Kunden-PDF (`Kunden_Nachweis_<DATUM>.pdf`, per `.gitignore` geschützt) über Headless Chrome (`--headless --print-to-pdf --no-pdf-header-footer`) erzeugen, die temporäre HTML-Datei im Session-Ordner danach löschen und den PDF-Pfad verlinken.
+   - **Visuelle PDF-Prüfung (Pflicht):** Jede Seite des erzeugten PDFs kurz prüfen (keine verwaisten Überschriften, keine überzählige Leer-/Folgeseite, keine unredigierten Geheimnisse).
 3. **DSGVO- & Session-Hygiene (`06_PRIVACY_UND_UEBERGABE.md`):**
    - Im Router ausloggen, Browser-Session schließen.
    - Prüfen, dass im gesamten Workflow-Ordner **keine** echten MAC-Adressen, SSIDs, öffentlichen IPs, Seriennummern, Passwörter oder personenbezogenen Kundendaten verblieben sind.
 4. **Automatisches Session-Cleanup & Verifikation (ohne manuelles Nacharbeiten):**
-   - Temporäres Sitzungsverzeichnis `/tmp/heimnetz_session_<TIMESTAMP>/` vollautomatisch löschen (`rm -rf "/tmp/heimnetz_session_<TIMESTAMP>"`).
+   - Temporäres Sitzungsverzeichnis `/tmp/heimnetz_session_<TIMESTAMP>/` vollautomatisch und gezielt löschen (Dateien einzeln per `rm` + Ordner per `rmdir`, damit kein pauschales `rm -rf` nötig ist).
    - Per Prüfung verifizieren, dass der Ordner nicht mehr existiert (`test ! -d "/tmp/heimnetz_session_<TIMESTAMP>"`) und `git status` im Repo sauber ist.
    - Die rückstandslose Löschung explizit im Abschlussbericht bestätigen.
 

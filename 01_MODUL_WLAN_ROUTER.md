@@ -59,6 +59,13 @@ Im Router-Interface (nach Passwort-Schleuse) zusätzlich prüfen:
   - **DSL/VDSL:** Aktuelle Datenrate vs. Leitungskapazität, Störabstandsmarge (SNR ≥ 6 dB), CRC-Fehler (sollten im Minutenbereich nahe 0 liegen).
   - **Kabel (DOCSIS):** Downstream-Pegel (typisch ca. -4 bis +12 dBmV bzw. 56–72 dBµV), SNR (≥ 33 dB bei 256-QAM), Upstream-Pegel (typisch 40–50 dBmV / 100–110 dBµV) und *nicht korrigierbare Fehler* prüfen. Bei massiven Leitungsfehlern: Provider-Störungsticket empfehlen, statt Symptome am WLAN zu kaschieren.
 
+### E. GPON-ONT & internationale Provider-Router (z. B. Huawei OptiXstar / Spanien)
+- [ ] **Sichere Änderungsreihenfolge (kein Verbindungsabbruch):** Erst **DHCP** (Lease Time z. B. `24 Stunden`) → dann das **ungenutzte WLAN-Band** (meist `5 GHz`) → erst ganz zum Schluss das **aktive Band** (`2,4 GHz`).
+- [ ] **Altlasten & Wi-Fi-6-Bremse entfernen:** `WPA/WPA2` mit `TKIP&AES` auf **`WPA2 PreSharedKey` + reines `AES`** umstellen; **WPS deaktivieren**; **Airtime Fairness aktivieren** (verhindert, dass schwache Clients TV/Laptop ausbremsen).
+- [ ] **Band Steering prüfen:** Band Steering wirkt bei vielen ONTs nur bei **identischer SSID & identischem Passwort** für 2,4 GHz und 5 GHz (sonst wird es still ignoriert).
+- [ ] **160 MHz auf 5 GHz vermeiden:** `Auto 20/40/80/160 MHz` erzwingt DFS-Radar-Kanäle (52–64) — für Stabilität auf **`Auto 20/40/80 MHz`** + festen non-DFS-Kanal (`36–48`) begrenzen.
+- [ ] **GPON-Pegel & gesperrte ISP-DNS-Felder:** Optische Werte prüfen (ONT `O5`, TX ca. `0,5–5 dBm`, RX ca. `-27 bis -8 dBm`). Sind DNS/WAN/QoS im Provider-Konto (z. B. `Epuser`) firmwareseitig gesperrt, dies transparent im Nachweis vermerken statt Workarounds zu erzwingen.
+
 ---
 
 ## 3. Nachher-Verifikation (Phase 4)

@@ -67,25 +67,33 @@ adb shell pm list packages -3
 
 ---
 
-## Phase 2 — Pflicht-Whitelist & ⛔ STOPP-Gate
+## Phase 2 — Vollständige Bestandsaufnahme, Kunden-Auswahl & ⛔ STOPP-Gate
 
-Vor jedem Entfernen von Apps muss der Kunde/Anwender **zwingend** per Auswahlbalken festlegen, welche Apps auf dem Stick erhalten bleiben:
+> **Goldene Regel (kein eigenmächtiges Handeln):** Erst vollständige Bestandsaufnahme vorlegen, dann anhand unserer Empfehlungen **gemeinsam** entscheiden, was gelöscht und was installiert wird — erst danach handeln!
+
+### 1. Vollständige App-Bestandsaufnahme vorlegen
+Nach dem ADB-Scan (Phase 1) erstellt der Agent zuerst eine **komplette, verständliche Übersicht** aller auf dem Stick gefundenen Drittanbieter-, Partner- und Bloatware-Apps (inkl. geschätztem RAM-/Speicherbedarf) mit klarer Empfehlung:
+- **Empfehlung `Behalten`:** Zentrale System-/Steuerungs-Apps, genutzte Streaming-/IPTV-Apps sowie Hilfs-Apps wie *File Manager* (falls von IPTV-Apps für lokale Dateien benötigt) oder *Google Play Store*.
+- **Empfehlung `Entfernen`:** Hersteller-Telemetrie/Analytics (z. B. `com.miui.tv.analytics`, `tv.alphonso.*`), Werbe-/Empfehlungsdienste (`com.google.android.tvrecommendations`) und ungenutzte vorinstallierte Partner-Apps.
+
+### 2. Zweistufige Kunden-Abfrage (Quick-Select-Balken)
+Vor **jeder** Installation oder Deinstallation werden diese zwei Punkte **zwingend** abgefragt:
+1. **Was soll gelöscht werden?**  
+   Kunde/Techniker wählt anhand der Bestandsaufnahme explizit aus, welche empfohlenen Bloatware-/Partner-Apps entfernt werden dürfen (alle anderen bleiben unangetastet).
+2. **Was soll neu installiert werden?**  
+   ```text
+   Welche Apps sollen zusätzlich installiert werden? (Mehrfachauswahl / Ergänzung)
+   [ ] SmartTube (werbefreies YouTube)   [ ] File Manager +   [ ] OttPlayer / IPTV-Player   [ ] Keine weiteren Apps
+   ```
+
+### 3. System-Schutzliste (Niemals entfernen)
+- System-UI, `com.android.tv.settings`, `com.google.android.tvlauncher` (außer explizit alternativer Launcher gewünscht), Audio/Codec-Dienste, Input-/Remote-Services, `com.google.android.gms`.
+
+### 4. Kompaktes STOP-Gate
+Nach Vorlage der konkreten Lösch- und Installationsliste (inkl. Vorher-Werten) das 1-Wort-OK einholen:
 
 ```text
-Welche Apps sollen ZWINGEND erhalten bleiben? (Mehrfachauswahl / Ergänzung)
-[1] Prime Video   [2] YouTube   [3] IPTV-/Medien-App (z. B. Televizo / Kodi)
-[4] Google Play Store   [5] File Manager / Downloader   [6] Weitere: <ergänzen>
-```
-
-### Typische Bloatware-Kandidaten (nur entfernen, wenn NICHT auf der Whitelist)
-- Vorinstallierte Werbe-/Empfehlungs-Dienste, nicht genutzte Partner-Streaming-Apps (z. B. vorinstallierte Pay-TV-Promos), Hersteller-Telemetrie/Analytics-Stubs.
-- **Niemals entfernen:** System-UI, `com.android.tv.settings`, `com.google.android.tvlauncher` (außer explizit alternativer Launcher gewünscht), Audio/Codec-Dienste, Input-/Remote-Services.
-
-### Kompaktes STOP-Gate
-Nach Vorlage der konkreten Paketliste (inkl. Vorher-Werten) das 1-Wort-OK einholen:
-
-```text
-[Freigabe] Debloating (mit Undo-Skript) & UI-/CEC-Tuning ausführen  |  [Anpassen] Paketliste ändern
+[Freigabe] Ausgewählte Apps entfernen (mit Undo-Skript), Wunsch-Apps installieren & UI-/CEC-Tuning ausführen  |  [Anpassen] Liste vorher ändern
 ```
 
 ---
@@ -183,7 +191,7 @@ adb disconnect
 
 ---
 
-## Phase 4 — Vorher/Nachher-Verifikation
+## Phase 4 — Vorher/Nachher-Verifikation & Vor-Ort-Kaltstart-Abnahme
 
 Vor dem Deaktivieren von `adb_enabled 0` dieselben Kennzahlen wie in Phase 1 erfassen:
 
@@ -194,5 +202,11 @@ adb shell ps -A -o NAME,RSS | sort -k2 -nr | head -n 20
 adb shell settings get global window_animation_scale
 adb shell settings get global hdmi_control_enabled
 ```
+
+### Verbindliche Vor-Ort-Abnahme vor Abfahrt (PFLICHT, insb. bei Kunden ohne PC)
+Bevor der Termin beendet und ADB geschlossen wird, gemeinsam am TV-Bildschirm prüfen:
+- [ ] **Kaltstart-Test (1× komplett TV Aus → wieder An):** Falls der Stick am TV-USB hängt, 1× komplett stromlos schalten, wieder einschalten und ca. 45 Sekunden warten.
+- [ ] **Uhrzeit & SSL:** Systemuhr steht automatisch auf dem aktuellen Jahr (`ntp_server` auf reine IPv4-IP wie `216.239.35.0` + `auto_time = 1` + `captive_portal_mode = 0`, falls Stick stromlos wird).
+- [ ] **Wunsch-Apps & Playlists dauerhaft gespeichert:** IPTV-App (inkl. gespeicherter Playlist & laufendem Sender mit Bild/Ton), SmartTube und ggf. File Manager starten auch **nach dem Kaltstart** ohne Datenverlust.
 
 Ergebnisse in `03_KUNDEN_NACHWEIS_VORLAGE.md` (bzw. `03_KUNDEN_NACHWEIS_VORLAGE.html`) eintragen (inkl. Hinweis auf das lokale Undo-Skript) und abschließend den Privacy-Check (`06_PRIVACY_UND_UEBERGABE.md`) durchführen.
